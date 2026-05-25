@@ -1,0 +1,571 @@
+/* =============================================================================
+   CSS STYLING - MDPI JOURNAL PAPER (HIGH-FIDELITY SIMULATION)
+   =============================================================================
+   CSS ini dirancang untuk mereplikasi layout artikel jurnal MDPI yang dipublikasikan.
+   Layout ini menggunakan kertas A4, font Palatino Linotype untuk body, dan fitur khas
+   MDPI seperti sidebar info artikel di kolom kiri, header jurnal, dan badge artikel.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap');
+
+body {
+background-color: #525659 !important; /* Latar belakang abu-abu khas PDF Reader */
+margin: 0 !important;
+padding: 30px 0 !important;
+}
+
+.mdpi-page,
+.mdpi-page * {
+box-sizing: border-box;
+}
+
+/* Link/Tautan */
+.mdpi-page a {
+color: #0b6e4f !important;
+text-decoration: none !important;
+}
+.mdpi-page a:hover {
+text-decoration: underline !important;
+}
+
+/* Simulasi Halaman Kertas A4 Fisik */
+.mdpi-page {
+background: #ffffff !important;
+width: 210mm; /* Lebar A4 */
+min-height: 297mm; /* Tinggi A4 */
+margin: 0 auto !important;
+padding: 25mm 12.7mm 19mm 12.7mm !important; /* Margin MDPI: Top 25mm, Bottom 19mm, Left/Right 12.7mm */
+box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+color: #000000 !important;
+font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif !important;
+font-size: 10pt;
+line-height: 1.45;
+position: relative;
+}
+
+/* ================= LAYOUT UTAMA: SIDEBAR + KONTEN ================= */
+.mdpi-layout {
+display: grid;
+grid-template-columns: 140px 1fr;
+grid-template-rows: auto 1fr;
+gap: 0;
+min-height: calc(297mm - 44mm);
+}
+
+.mdpi-journal-header {
+grid-column: 1 / -1; /* Spans both columns */
+}
+
+/* ================= SIDEBAR KIRI (INFO ARTIKEL) ================= */
+.mdpi-sidebar {
+padding-right: 14px;
+border-right: 1px solid #e0e0e0;
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 7.5pt;
+color: #666666;
+line-height: 1.4;
+}
+
+.mdpi-sidebar-journal-logo {
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 11pt;
+font-weight: 700;
+font-style: italic;
+color: #0b6e4f;
+margin-bottom: 16px;
+line-height: 1.2;
+letter-spacing: -0.3px;
+}
+
+.mdpi-sidebar-section {
+margin-bottom: 14px;
+}
+
+.mdpi-sidebar-label {
+font-weight: 700;
+text-transform: uppercase;
+font-size: 6.5pt;
+color: #999999;
+letter-spacing: 0.8px;
+margin-bottom: 3px;
+display: block;
+}
+
+.mdpi-sidebar-value {
+color: #444444;
+display: block;
+margin-bottom: 2px;
+}
+
+.mdpi-sidebar-dates {
+margin-top: 12px;
+padding-top: 10px;
+border-top: 1px solid #e8e8e8;
+}
+
+.mdpi-sidebar-dates .mdpi-sidebar-value {
+margin-bottom: 4px;
+}
+
+.mdpi-sidebar-license {
+margin-top: 14px;
+padding-top: 10px;
+border-top: 1px solid #e8e8e8;
+}
+
+.mdpi-cc-badge {
+display: inline-block;
+background: #f0f0f0;
+border: 1px solid #cccccc;
+border-radius: 3px;
+padding: 2px 5px;
+font-size: 6.5pt;
+font-weight: 700;
+color: #555555;
+letter-spacing: 0.5px;
+margin-bottom: 5px;
+}
+
+.mdpi-sidebar-license-text {
+font-size: 7pt;
+color: #888888;
+line-height: 1.35;
+}
+
+/* ================= AREA KONTEN UTAMA ================= */
+.mdpi-content {
+padding-left: 18px;
+}
+
+/* ================= HEADER JURNAL (ATAS HALAMAN) ================= */
+.mdpi-journal-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-bottom: 12px;
+margin-bottom: 0;
+border-bottom: 2.5px solid #0b6e4f;
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+}
+
+.mdpi-journal-header-left {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.mdpi-journal-name {
+font-size: 14pt;
+font-weight: 700;
+font-style: italic;
+color: #0b6e4f;
+letter-spacing: -0.3px;
+}
+
+.mdpi-journal-year {
+font-size: 9pt;
+color: #888888;
+font-weight: 300;
+}
+
+.mdpi-article-type-badge {
+background-color: #0b6e4f;
+color: #ffffff;
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 7.5pt;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+padding: 3px 12px;
+border-radius: 2px;
+}
+
+/* ================= JUDUL UTAMA ================= */
+.mdpi-title {
+font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif !important;
+font-size: 16pt;
+font-weight: 700;
+color: #1a1a1a;
+margin-top: 12px;
+margin-bottom: 14px;
+line-height: 1.3;
+text-align: left;
+}
+
+/* ================= BLOK PENULIS ================= */
+.mdpi-authors-block {
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 10pt;
+margin-bottom: 8px;
+line-height: 1.5;
+color: #333333;
+}
+
+.mdpi-author-name {
+font-weight: 600;
+color: #1a1a1a;
+}
+
+.mdpi-author-sup {
+font-size: 7pt;
+vertical-align: super;
+color: #0b6e4f;
+font-weight: 600;
+margin-left: 1px;
+}
+
+.mdpi-orcid-icon {
+display: inline-block;
+width: 12px;
+height: 12px;
+background-color: #a6ce39;
+color: #ffffff;
+font-size: 7.5pt;
+font-weight: 700;
+text-align: center;
+line-height: 12px;
+border-radius: 50%;
+vertical-align: middle;
+margin-left: 3px;
+font-family: Arial, sans-serif !important;
+}
+
+.mdpi-author-separator {
+color: #999999;
+margin: 0 2px;
+}
+
+/* ================= AFILIASI ================= */
+.mdpi-affiliations {
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 8pt;
+color: #555555;
+line-height: 1.5;
+margin-bottom: 6px;
+}
+
+.mdpi-aff-number {
+font-size: 7pt;
+vertical-align: super;
+color: #0b6e4f;
+font-weight: 600;
+margin-right: 3px;
+}
+
+.mdpi-correspondence {
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 8pt;
+color: #666666;
+margin-top: 6px;
+margin-bottom: 18px;
+line-height: 1.4;
+}
+
+.mdpi-correspondence-label {
+font-weight: 600;
+color: #444444;
+}
+
+/* ================= ABSTRAK ================= */
+.mdpi-abstract-section {
+margin-bottom: 12px;
+padding: 14px 0;
+border-top: 1px solid #e0e0e0;
+border-bottom: 1px solid #e0e0e0;
+}
+
+.mdpi-abstract-label {
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-weight: 700;
+font-size: 9pt;
+color: #1a1a1a;
+display: block;
+margin-bottom: 6px;
+}
+
+.mdpi-abstract-text {
+font-size: 9pt;
+line-height: 1.5;
+text-align: justify;
+color: #333333;
+}
+
+/* ================= KEYWORDS ================= */
+.mdpi-keywords-section {
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 8.5pt;
+margin-bottom: 26px;
+line-height: 1.4;
+color: #444444;
+}
+
+.mdpi-keywords-label {
+font-weight: 700;
+color: #1a1a1a;
+}
+
+/* ================= HEADING KONTEN MDPI ================= */
+/* Heading 1 (1. Introduction) - Bold, Palatino, Mixed Case */
+.mdpi-content h2 {
+font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif !important;
+font-size: 11pt;
+font-weight: 700;
+color: #1a1a1a;
+margin-top: 22px !important;
+margin-bottom: 8px !important;
+border: none !important;
+padding: 0;
+line-height: 1.25;
+text-align: left;
+}
+
+/* Heading 2 (1.1. Subheading) - Bold Italic, Palatino */
+.mdpi-content h3 {
+font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif !important;
+font-size: 10pt;
+font-weight: 700;
+font-style: italic;
+color: #1a1a1a;
+margin-top: 16px !important;
+margin-bottom: 6px !important;
+text-align: left;
+}
+
+/* Heading 3 (1.1.1. Sub-subheading) - Italic, Palatino */
+.mdpi-content h4 {
+font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif !important;
+font-size: 10pt;
+font-weight: 400;
+font-style: italic;
+color: #333333;
+margin-top: 12px !important;
+margin-bottom: 4px !important;
+text-align: left;
+}
+
+/* ================= PARAGRAF MDPI ================= */
+.mdpi-content p {
+text-indent: 1.5em;
+margin-top: 0 !important;
+margin-bottom: 0 !important;
+text-align: justify;
+}
+
+/* Paragraf pertama setelah heading TIDAK menjorok */
+.mdpi-content h2 + p,
+.mdpi-content h3 + p,
+.mdpi-content h4 + p,
+.mdpi-content .no-indent {
+text-indent: 0 !important;
+}
+
+/* List Poin */
+.mdpi-content ul, .mdpi-content ol {
+margin-top: 4px !important;
+margin-bottom: 6px !important;
+padding-left: 20px;
+}
+
+.mdpi-content li {
+margin-bottom: 2px !important;
+text-indent: 0;
+font-size: 9.5pt;
+}
+
+/* ================= TABEL MDPI ================= */
+.mdpi-table-container {
+text-align: center;
+margin: 18px 0;
+break-inside: avoid;
+}
+
+.mdpi-table-caption {
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 8.5pt;
+text-align: justify;
+margin-bottom: 8px;
+line-height: 1.4;
+}
+
+.mdpi-table-caption-label {
+font-weight: 700;
+color: #1a1a1a;
+}
+
+.mdpi-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 8.5pt;
+margin: 0 auto;
+border: none !important;
+}
+
+.mdpi-table thead {
+background-color: #f5f8f5;
+}
+
+.mdpi-table th {
+padding: 6px 8px;
+border-top: 2px solid #0b6e4f !important;
+border-bottom: 1px solid #0b6e4f !important;
+font-weight: 700;
+text-align: center;
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 8pt;
+color: #1a1a1a;
+}
+
+.mdpi-table td {
+padding: 5px 8px;
+border: none !important;
+text-align: center;
+border-bottom: 1px solid #f0f0f0 !important;
+}
+
+.mdpi-table tr.last-row td {
+border-bottom: 2px solid #0b6e4f !important;
+}
+
+/* ================= GAMBAR MDPI ================= */
+.mdpi-figure-container {
+text-align: center;
+margin: 18px 0;
+break-inside: avoid;
+}
+
+.mdpi-figure-placeholder {
+width: 100%;
+height: 150px;
+background: linear-gradient(135deg, #f8faf8 0%, #eef3ee 100%);
+border: 1px solid #d0d8d0;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 8.5pt;
+color: #888888;
+font-style: italic;
+margin-bottom: 8px;
+border-radius: 2px;
+}
+
+.mdpi-figure-caption {
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 8.5pt;
+text-align: justify;
+line-height: 1.4;
+color: #333333;
+}
+
+.mdpi-figure-caption-label {
+font-weight: 700;
+color: #1a1a1a;
+}
+
+/* ================= DAFTAR PUSTAKA (REFERENCES) ================= */
+.mdpi-references-heading {
+font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif !important;
+font-size: 11pt;
+font-weight: 700;
+margin-top: 28px !important;
+margin-bottom: 12px !important;
+text-align: left;
+color: #1a1a1a;
+}
+
+.mdpi-references-list {
+font-size: 8pt;
+line-height: 1.45;
+}
+
+.mdpi-references-list p {
+text-indent: -2em !important;
+padding-left: 2em !important;
+margin-bottom: 5px !important;
+font-size: 8pt;
+}
+
+.mdpi-ref-number {
+color: #1a1a1a;
+font-weight: 400;
+}
+
+/* ================= HOW TO CITE BOX ================= */
+.mdpi-cite-box {
+background-color: #f5f8f5;
+border: 1px solid #d0d8d0;
+border-left: 3.5px solid #0b6e4f;
+padding: 10px 14px;
+margin-top: 24px;
+margin-bottom: 16px;
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 8pt;
+line-height: 1.4;
+}
+
+.mdpi-cite-label {
+font-weight: 700;
+color: #0b6e4f;
+text-transform: uppercase;
+font-size: 7.5pt;
+letter-spacing: 0.5px;
+margin-bottom: 4px;
+display: block;
+}
+
+.mdpi-cite-text {
+color: #333333;
+}
+
+/* ================= FOOTER / DISCLAIMER ================= */
+.mdpi-footer {
+font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+font-size: 7pt;
+color: #999999;
+text-align: center;
+margin-top: 20px;
+padding-top: 10px;
+border-top: 1px solid #e0e0e0;
+line-height: 1.4;
+}
+
+.mdpi-footer-bold {
+font-weight: 700;
+color: #666666;
+}
+
+/* ================= EQUATION NUMBERING ================= */
+.mdpi-equation-row {
+width: 100%;
+border: none !important;
+margin: 10px 0;
+border-collapse: collapse;
+font-family: "Palatino Linotype", Palatino, serif !important;
+font-size: 10pt;
+}
+
+.mdpi-equation-row td {
+border: none !important;
+padding: 0;
+}
+
+/* Penyesuaian Media Cetak (Print & PDF Export) */
+@media print {
+body {
+background-color: #ffffff !important;
+background: none !important;
+padding: 0 !important;
+margin: 0 !important;
+}
+.mdpi-page {
+width: 100% !important;
+max-width: 100% !important;
+margin: 0 auto !important;
+padding: 0 !important;
+box-shadow: none !important;
+background: #ffffff !important;
+}
+@page {
+size: A4;
+margin: 25mm 12.7mm 19mm 12.7mm !important;
+}
+}

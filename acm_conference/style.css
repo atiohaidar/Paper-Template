@@ -1,0 +1,431 @@
+/* =============================================================================
+   CSS STYLING - ACM CONFERENCE PAPER (HIGH-FIDELITY SIGCONF SIMULATION)
+   =============================================================================
+   CSS ini dirancang untuk mereplikasi layout artikel cetak konferensi ACM (SIGCONF).
+   Layout ini menggunakan kertas Letter (US Letter), font Libertine (serif) untuk body
+   dan Biolinum (sans-serif) untuk judul, metadata, serta heading.
+*/
+
+body {
+    background-color: #525659 !important; /* Latar belakang abu-abu khas PDF Reader */
+    margin: 0 !important;
+    padding: 30px 0 !important;
+}
+
+.acm-page, 
+.acm-page * {
+    box-sizing: border-box;
+}
+
+/* Link/Tautan */
+.acm-page a {
+    color: #004b87 !important;
+    text-decoration: none !important;
+}
+.acm-page a:hover {
+    text-decoration: underline !important;
+}
+
+/* Simulasi Halaman Kertas Letter Fisik */
+.acm-page {
+    background: #ffffff !important;
+    width: 8.5in; /* Lebar US Letter */
+    min-height: 11in; /* Tinggi US Letter */
+    margin: 0 auto !important;
+    padding: 0.75in 0.75in 0.75in 0.75in !important; /* Margin standar ACM: 0.75" */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    color: #000000 !important;
+    font-family: "Linux Libertine", Libertine, Georgia, "Times New Roman", serif !important;
+    font-size: 9pt;
+    line-height: 1.35;
+    position: relative;
+}
+
+/* ================= HEADER KONFERENSI (ACM STYLE) ================= */
+.acm-header {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 8pt;
+    color: #555555;
+    border-bottom: 1px solid #999999;
+    padding-bottom: 4px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ================= JUDUL UTAMA ================= */
+.acm-title {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 18pt;
+    font-weight: bold;
+    color: #000000;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.acm-subtitle {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 11pt;
+    font-style: italic;
+    color: #333333;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+/* ================= BLOK PENULIS (GRID 3 KOLOM) ================= */
+.acm-authors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 9pt;
+}
+
+.acm-author {
+    line-height: 1.3;
+}
+
+.acm-author-name {
+    font-weight: bold;
+    font-size: 10pt;
+    color: #111111;
+    margin-bottom: 2px;
+}
+
+.acm-author-aff {
+    color: #444444;
+}
+
+.acm-author-email {
+    font-family: "Courier New", Courier, monospace !important;
+    font-size: 8pt;
+    margin-top: 3px;
+    color: #555555;
+}
+
+/* ================= AREA KOLOM GANDA (TWO-COLUMN AREA) ================= */
+.acm-columns {
+    column-count: 2;
+    column-gap: 0.33in;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+/* Kotak Abstrak (Di kolom kiri, tanpa indentasi) */
+.acm-abstract-section {
+    margin-bottom: 20px;
+    font-size: 8.5pt;
+    line-height: 1.3;
+}
+
+.acm-abstract-title {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 9.5pt;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.acm-abstract-text {
+    text-align: justify;
+}
+
+/* ================= BOX ACM REFERENCE FORMAT (KHAS ACM) ================= */
+.acm-ref-box {
+    background-color: #f7f7f7;
+    border: 1px solid #dddddd;
+    border-left: 3.5px solid #004b87; /* Aksen biru khas ACM */
+    padding: 8px 10px;
+    margin-bottom: 20px;
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 8pt;
+    line-height: 1.3;
+    text-align: left;
+}
+
+.acm-ref-title {
+    font-weight: bold;
+    margin-bottom: 3px;
+    color: #004b87;
+    text-transform: uppercase;
+    font-size: 8.5pt;
+    letter-spacing: 0.5px;
+}
+
+.acm-ref-text {
+    color: #333333;
+}
+
+/* ================= CCS CONCEPTS (KLASIFIKASI ACM) ================= */
+.acm-ccs-section {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 8pt;
+    margin-bottom: 20px;
+    line-height: 1.35;
+}
+
+.acm-ccs-title {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 8.5pt;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+    color: #111111;
+}
+
+.acm-ccs-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.acm-ccs-list li {
+    margin-bottom: 3px;
+    position: relative;
+    padding-left: 12px;
+}
+
+.acm-ccs-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #004b87;
+    font-weight: bold;
+}
+
+.acm-ccs-category {
+    font-weight: bold;
+}
+
+.acm-ccs-subcategory {
+    font-weight: bold;
+}
+
+.acm-ccs-arrow {
+    color: #888888;
+    margin: 0 4px;
+}
+
+.acm-ccs-detail {
+    font-style: italic;
+}
+
+/* Keywords */
+.acm-keywords-section {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 8pt;
+    margin-bottom: 22px;
+    line-height: 1.3;
+}
+
+.acm-keywords-title {
+    font-weight: bold;
+}
+
+/* ================= PARAGRAF & INDENTASI ACM ================= */
+.acm-columns p {
+    text-indent: 1.25em; /* Standar indentasi ACM */
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    text-align: justify;
+}
+
+/* Paragraf pertama setelah heading TIDAK boleh menjorok */
+.acm-columns h2 + p, 
+.acm-columns h3 + p, 
+.acm-columns h4 + p, 
+.acm-columns .no-indent {
+    text-indent: 0 !important;
+}
+
+/* ================= HEADING KONTEN ACM ================= */
+/* Heading 1 (1 INTRODUCTION) - Bold, Biolinum, All Caps, Left Aligned */
+.acm-columns h2 {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 10pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #000000;
+    margin-top: 18px !important;
+    margin-bottom: 6px !important;
+    border: none !important;
+    padding: 0;
+    line-height: 1.2;
+    text-align: left;
+}
+
+/* Heading 2 (1.1 Subheading) - Bold, Biolinum, Left Aligned */
+.acm-columns h3 {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 9.5pt;
+    font-weight: bold;
+    color: #000000;
+    margin-top: 12px !important;
+    margin-bottom: 4px !important;
+    text-align: left;
+}
+
+/* Heading 3 (1.1.1 Microheading) - Italic, Biolinum, Left Aligned */
+.acm-columns h4 {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 9pt;
+    font-style: italic;
+    font-weight: bold;
+    color: #333333;
+    margin-top: 10px !important;
+    margin-bottom: 3px !important;
+    text-align: left;
+}
+
+/* List Poin */
+.acm-columns ul, .acm-columns ol {
+    margin-top: 2px !important;
+    margin-bottom: 4px !important;
+    padding-left: 15px;
+}
+
+.acm-columns li {
+    margin-bottom: 1px !important;
+    text-indent: 0;
+    font-size: 8.5pt;
+}
+
+/* ================= TABEL ACM ================= */
+.acm-table-container {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.acm-table-caption {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 8pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+}
+
+.acm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+    margin: 0 auto;
+    border: none !important;
+}
+
+.acm-table th {
+    padding: 5px 3px;
+    border-top: 1px solid #000000 !important;
+    border-bottom: 0.8px solid #000000 !important;
+    font-weight: bold;
+    text-align: center;
+}
+
+.acm-table td {
+    padding: 5px 3px;
+    border: none !important;
+    text-align: center;
+}
+
+.acm-table tr.last-row td {
+    border-bottom: 1px solid #000000 !important;
+}
+
+/* ================= GAMBAR ACM ================= */
+.acm-figure-container {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.acm-figure-placeholder {
+    width: 100%;
+    height: 120px;
+    background-color: #fbfbfb;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.5pt;
+    color: #666666;
+    font-style: italic;
+    margin-bottom: 6px;
+}
+
+.acm-figure-caption {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 8pt;
+    text-align: justify;
+    line-height: 1.25;
+}
+
+.acm-figure-caption-label {
+    font-weight: bold;
+}
+
+/* ================= DAFTAR PUSTAKA (REFERENCES) ================= */
+.acm-references-heading {
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 10pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 25px !important;
+    margin-bottom: 10px !important;
+    text-align: left;
+}
+
+.acm-references-list {
+    font-size: 8pt;
+    line-height: 1.35;
+}
+
+.acm-references-list p {
+    text-indent: -2em !important;
+    padding-left: 2em !important;
+    margin-bottom: 6px !important;
+}
+
+/* ================= FOOTNOTE & LICENSE BLOCK ================= */
+.acm-footnote {
+    border-top: 0.5px solid #666666;
+    padding-top: 6px;
+    margin-top: 25px;
+    font-family: "Linux Biolinum", Biolinum, Arial, sans-serif !important;
+    font-size: 7.5pt;
+    line-height: 1.3;
+    color: #333333;
+    width: 48%; /* Menempati kolom kiri bawah */
+}
+
+.acm-license-bold {
+    font-weight: bold;
+}
+
+/* Penyesuaian Media Cetak (Print & PDF Export) */
+@media print {
+    body {
+        background-color: #ffffff !important;
+        background: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .acm-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+    }
+    @page {
+        size: letter;
+        margin: 0.75in !important;
+    }
+}

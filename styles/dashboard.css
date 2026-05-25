@@ -1,0 +1,1060 @@
+/* =============================================================================
+   CUSTOM DESIGN SYSTEM & VARIABLES - ACADEMIC PAPER & EDITORIAL THEME
+   =============================================================================
+   CSS ini dirancang khusus untuk mereplikasi estetika cetak ilmiah klasik premium.
+   Menggunakan latar hangat ivory, tipografi Serif (Playfair Display / Times),
+   bingkai garis ganda tradisional, dan penekanan warna hitam tinta letterpress.
+*/
+
+:root {
+    /* Palette Cetak Klasik */
+    --paper-bg-start: #fdfbf7;
+    --paper-bg-end: #f6f3ea;
+    --paper-white: #ffffff;
+    
+    --ink-black: #1c1917;      /* Hitam tinta letterpress */
+    --ink-charcoal: #292524;   /* Abu-abu batu gelap */
+    --ink-muted: #57534e;      /* Teks sekunder */
+    --ink-light: #78716c;      /* Pembatas tipis */
+    
+    /* Warna Aksen Tradisional */
+    --ieee-accent: #0f766e;    /* Deep Teal */
+    --acm-accent: #1d4ed8;     /* Academic Blue */
+    --elsevier-accent: #c2410c; /* ScienceDirect Rust */
+    --mdpi-accent: #065f46;    /* Forest Green */
+    
+    --border-classic: 1px solid var(--ink-light);
+    --border-double: 4px double var(--ink-black);
+    --transition-editorial: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink-black);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: var(--transition-editorial);
+}
+
+/* Mode Dashboard: Premium Warm Editorial Paper Theme */
+body.dashboard-active {
+    background: linear-gradient(135deg, var(--paper-bg-start) 0%, var(--paper-bg-end) 100%);
+    padding: 0 0 100px 0;
+}
+
+/* Mode Viewer: Standard Grey PDF Reader Theme */
+body.viewer-active {
+    background-color: #525659 !important;
+    background-image: none !important;
+    padding: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Custom Scrollbar - Classic Ink Style */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--paper-bg-end);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--ink-light);
+    border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--ink-black);
+}
+
+/* =============================================================================
+   DASHBOARD VIEW (TABLE OF CONTENTS)
+   ============================================================================= */
+.dashboard-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header Brand - Desain Cover Jurnal Klasik */
+.brand-header {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 80px;
+    border-top: var(--border-double);
+    border-bottom: var(--border-double);
+    padding: 40px 0;
+    background: rgba(255, 255, 255, 0.2);
+    animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.brand-badge {
+    color: var(--ink-muted);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.brand-badge::before,
+.brand-badge::after {
+    content: "•";
+    color: var(--ink-light);
+}
+
+.brand-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 1px;
+    color: var(--ink-black);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.brand-subtitle {
+    color: var(--ink-muted);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    font-style: italic;
+    max-width: 750px;
+    margin: 0 auto;
+    line-height: 1.6;
+    border-top: 1px solid var(--ink-light);
+    padding-top: 18px;
+    display: inline-block;
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    width: 100%;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+/* Card Item - Desain seperti Lembaran Artikel Jurnal */
+.template-card {
+    background: var(--paper-white);
+    border: 1px solid #e7e5e4;
+    border-radius: 2px; /* Sudut tegas editorial */
+    padding: 40px 35px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 430px;
+    box-shadow: 0 4px 15px rgba(28, 25, 23, 0.04);
+    transition: var(--transition-editorial);
+    cursor: pointer;
+}
+
+.template-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.template-card:hover {
+    transform: translateY(-6px);
+    border: var(--border-double);
+    box-shadow: 0 20px 40px rgba(28, 25, 23, 0.08);
+}
+
+/* Card Content styling */
+.card-top {
+    z-index: 2;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--ink-black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.3rem;
+    color: var(--ink-black);
+    font-weight: 700;
+    background: var(--paper-bg-start);
+    transition: var(--transition-editorial);
+}
+
+.template-card:hover .card-icon {
+    background: var(--ink-black);
+    color: var(--paper-white);
+}
+
+.card-badge {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    border-bottom: 1.5px solid var(--ink-light);
+    padding-bottom: 6px;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.ieee-card .card-badge { color: var(--ieee-accent); border-color: var(--ieee-accent); }
+.acm-card .card-badge { color: var(--acm-accent); border-color: var(--acm-accent); }
+.elsevier-card .card-badge { color: var(--elsevier-accent); border-color: var(--elsevier-accent); }
+.mdpi-card .card-badge { color: var(--mdpi-accent); border-color: var(--mdpi-accent); }
+
+.card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--ink-black);
+    line-height: 1.25;
+}
+
+.card-desc {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+    border-top: 1px dashed var(--ink-light);
+    padding-top: 15px;
+}
+
+.card-tag {
+    font-size: 0.72rem;
+    background: none;
+    color: var(--ink-muted);
+    padding: 3px 8px;
+    border: 1px solid var(--ink-light);
+    border-radius: 0px; /* Sharp corners */
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+}
+
+.card-bottom {
+    margin-top: 30px;
+    z-index: 2;
+}
+
+/* Premium Editorial Buttons */
+.btn-view {
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 0px; /* Sharp corners */
+    font-weight: 700;
+    font-size: 0.85rem;
+    font-family: 'Outfit', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition-editorial);
+    cursor: pointer;
+    background: var(--paper-white);
+    color: var(--ink-black);
+    border: 1.5px solid var(--ink-black);
+}
+
+.template-card:hover .btn-view {
+    background: var(--ink-black);
+    color: var(--paper-white);
+}
+
+.btn-secondary-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.btn-sec {
+    flex: 1;
+    padding: 9px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    border: 1px solid var(--ink-light);
+    border-radius: 0px;
+    background: transparent;
+    color: var(--ink-muted);
+    transition: var(--transition-editorial);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.btn-sec:hover {
+    background: rgba(28, 25, 23, 0.05);
+    color: var(--ink-black);
+    border-color: var(--ink-black);
+}
+
+/* Footer Dashboard */
+.dashboard-footer {
+    margin-top: 100px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    border-top: 1px solid var(--ink-light);
+    padding-top: 30px;
+    width: 100%;
+    max-width: 600px;
+    animation: fadeIn 1s ease 0.4s both;
+}
+
+/* =============================================================================
+   INTERACTIVE VIEWER VIEW
+   ============================================================================= */
+.viewer-container {
+    display: none;
+    width: 100%;
+}
+
+/* Header Navigation - Ivory Academic Style */
+.viewer-nav {
+    background: rgba(253, 251, 247, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: var(--border-classic);
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10000;
+    color: var(--ink-black);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 65%;
+    min-width: 0;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 0px;
+    background: transparent;
+    border: 1px solid var(--ink-light);
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition-editorial);
+}
+
+.btn-back:hover {
+    background: var(--ink-black);
+    color: var(--paper-white);
+    border-color: var(--ink-black);
+    transform: translateX(-2px);
+}
+
+/* Tabs Menu - Academic Index style */
+.nav-tabs {
+    display: flex;
+    background: rgba(28, 25, 23, 0.03);
+    border: 1px solid var(--ink-light);
+    border-radius: 0px;
+    padding: 3px;
+}
+
+.nav-tab-item {
+    padding: 6px 18px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 0px;
+    cursor: pointer;
+    color: var(--ink-muted);
+    transition: var(--transition-editorial);
+}
+
+.nav-tab-item:hover {
+    color: var(--ink-black);
+}
+
+.nav-tab-item.active {
+    color: var(--paper-white);
+    background: var(--ink-black);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Action Buttons - Minimalist Press Theme */
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 0px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-editorial);
+}
+
+.btn-action.btn-copy {
+    background: transparent;
+    border: 1px solid var(--ink-light);
+    color: var(--ink-muted);
+}
+.btn-action.btn-copy:hover {
+    background: rgba(28, 25, 23, 0.05);
+    color: var(--ink-black);
+    border-color: var(--ink-black);
+}
+
+.btn-action.btn-print {
+    background: var(--ink-black);
+    color: var(--paper-white);
+    border: 1px solid var(--ink-black);
+}
+.btn-action.btn-print:hover {
+    background: #333333;
+    transform: scale(1.02);
+}
+
+/* Paper Render Panel wrapper */
+.paper-render-viewport {
+    width: 100%;
+    min-height: calc(100vh - 64px);
+    padding: 40px 0;
+    position: relative;
+}
+
+/* Floating Helper Widget */
+.help-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 10000;
+}
+
+.btn-help-trigger {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--paper-white);
+    border: 1.5px solid var(--ink-black);
+    color: var(--ink-black);
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(28, 25, 23, 0.1);
+    cursor: pointer;
+    transition: var(--transition-editorial);
+}
+
+.btn-help-trigger:hover {
+    transform: rotate(10deg) scale(1.05);
+    background: var(--ink-black);
+    color: var(--paper-white);
+}
+
+.help-panel {
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    width: 320px;
+    background: var(--paper-white);
+    border: var(--border-double);
+    border-radius: 0px;
+    padding: 24px;
+    box-shadow: 0 15px 40px rgba(28, 25, 23, 0.15);
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.help-panel.active {
+    display: flex;
+}
+
+.help-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border-bottom: 1.5px solid var(--ink-black);
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-black);
+}
+
+.help-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: none;
+    border: 1px solid var(--ink-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-black);
+    flex-shrink: 0;
+}
+
+.step-content {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+}
+
+.step-content strong {
+    color: var(--ink-black);
+}
+
+/* Toast Notifications - Letterpress Green style */
+.toast-notify {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    opacity: 0;
+    background: #065f46; /* Deep emerald */
+    border: 1px solid #047857;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 0px; /* Sharp corners */
+    font-weight: 600;
+    font-size: 0.9rem;
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 100000;
+    box-shadow: 0 10px 25px rgba(28,25,23,0.25);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast-notify.active {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* =============================================================================
+   MODAL VIEW CODE (LETTERPRESS MODAL)
+   ============================================================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(28, 25, 23, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 800px;
+    background: var(--paper-white);
+    border: var(--border-double);
+    border-radius: 0px;
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(28, 25, 23, 0.2);
+    transform: scale(0.97);
+    transition: var(--transition-editorial);
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-header {
+    padding: 20px 24px;
+    border-bottom: 1.5px solid var(--ink-black);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink-black);
+}
+
+.btn-close-modal {
+    background: none;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition-editorial);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-close-modal:hover {
+    background: rgba(28, 25, 23, 0.05);
+    color: var(--ink-black);
+}
+
+.modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+    background: var(--paper-bg-start);
+}
+
+.code-textarea {
+    width: 100%;
+    height: 350px;
+    background: var(--paper-white);
+    border: 1px solid var(--ink-light);
+    border-radius: 0px;
+    padding: 16px;
+    color: var(--ink-black);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    resize: none;
+    outline: none;
+}
+
+.code-textarea:focus {
+    border-color: var(--ink-black);
+    box-shadow: 0 0 0 1px rgba(28, 25, 23, 0.1);
+}
+
+.modal-footer {
+    padding: 20px 24px;
+    border-top: 1.5px solid var(--ink-black);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background: var(--paper-white);
+}
+
+/* =============================================================================
+   ANIMATIONS & ALERTS
+   ============================================================================= */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Sembunyikan elemen dashboard atau viewer dari pencetakan */
+@media print {
+    .viewer-nav, .help-widget, .toast-notify, .modal-overlay {
+        display: none !important;
+    }
+    body.viewer-active {
+        background: white !important;
+        padding: 0 !important;
+    }
+    .paper-render-viewport {
+        padding: 0 !important;
+    }
+}
+
+/* =============================================================================
+   PREMIUM CUSTOM MANUSCRIPT LOADING SYSTEM
+   ============================================================================= */
+.custom-load-section {
+    margin-top: 60px;
+    width: 100%;
+    border-top: 1px dashed var(--ink-light);
+    padding-top: 50px;
+    text-align: center;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.custom-load-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--ink-black);
+}
+
+.custom-load-subtitle {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--ink-muted);
+    max-width: 650px;
+    margin: 0 auto 30px auto;
+    line-height: 1.5;
+}
+
+.dashboard-tabs {
+    display: inline-flex;
+    background: rgba(28, 25, 23, 0.03);
+    border: 1px solid var(--ink-light);
+    border-radius: 0px;
+    padding: 4px;
+    margin-bottom: 30px;
+    gap: 4px;
+}
+
+.dashboard-tab-item {
+    padding: 10px 24px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 0px;
+    cursor: pointer;
+    color: var(--ink-muted);
+    transition: var(--transition-editorial);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-tab-item:hover {
+    color: var(--ink-black);
+    background: rgba(28, 25, 23, 0.05);
+}
+
+.dashboard-tab-item.active {
+    color: var(--paper-white);
+    background: var(--ink-black);
+}
+
+.dashboard-tab-content {
+    display: none;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease;
+}
+
+.dashboard-tab-content.active {
+    display: block;
+}
+
+.tab-help-text {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 12px;
+    font-style: italic;
+}
+
+.custom-upload-area {
+    border: 2px dashed var(--ink-light);
+    background: rgba(255, 255, 255, 0.5);
+    padding: 40px 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-editorial);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.custom-upload-area:hover, .custom-upload-area.dragover {
+    border-color: var(--ink-black);
+    background: rgba(28, 25, 23, 0.02);
+}
+
+.upload-icon-wrap {
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+    transition: var(--transition-editorial);
+}
+
+.custom-upload-area:hover .upload-icon-wrap {
+    color: var(--ink-black);
+    transform: translateY(-3px);
+}
+
+.upload-primary-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink-black);
+}
+
+.upload-secondary-text {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+}
+
+.upload-file-display {
+    margin-top: 15px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    background: rgba(6, 95, 70, 0.1);
+    color: #065f46;
+    padding: 6px 16px;
+    border: 1px solid rgba(6, 95, 70, 0.2);
+    display: inline-block;
+    animation: fadeIn 0.3s ease;
+}
+
+.custom-paste-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.custom-paste-form textarea {
+    width: 100%;
+    height: 220px;
+    padding: 16px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    border: 1px solid var(--ink-light);
+    border-radius: 0px;
+    background: var(--paper-white);
+    color: var(--ink-black);
+    outline: none;
+    resize: vertical;
+    transition: var(--transition-editorial);
+}
+
+.custom-paste-form textarea:focus {
+    border-color: var(--ink-black);
+    box-shadow: 0 0 0 1px rgba(28, 25, 23, 0.1);
+}
+
+.custom-paste-form button {
+    padding: 14px 28px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: var(--ink-black);
+    color: var(--paper-white);
+    border: 1.5px solid var(--ink-black);
+    border-radius: 0px;
+    cursor: pointer;
+    transition: var(--transition-editorial);
+    align-self: flex-end;
+}
+
+.custom-paste-form button:hover {
+    background: var(--paper-white);
+    color: var(--ink-black);
+}
+
+.custom-url-form {
+    display: flex;
+    max-width: 700px;
+    margin: 0 auto;
+    gap: 15px;
+    width: 100%;
+}
+
+.custom-url-form input[type="url"] {
+    flex: 1;
+    padding: 14px 20px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    border: 1px solid var(--ink-light);
+    border-radius: 0px;
+    background: var(--paper-white);
+    color: var(--ink-black);
+    outline: none;
+    transition: var(--transition-editorial);
+}
+
+.custom-url-form input[type="url"]:focus {
+    border-color: var(--ink-black);
+    box-shadow: 0 0 0 1px rgba(28, 25, 23, 0.1);
+}
+
+.custom-url-form button {
+    padding: 14px 28px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: var(--ink-black);
+    color: var(--paper-white);
+    border: 1.5px solid var(--ink-black);
+    border-radius: 0px;
+    cursor: pointer;
+    transition: var(--transition-editorial);
+    white-space: nowrap;
+}
+
+.custom-url-form button:hover {
+    background: var(--paper-white);
+    color: var(--ink-black);
+}
+
+@media (max-width: 640px) {
+    .custom-url-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .custom-url-form button {
+        width: 100%;
+    }
+}
+
+/* Custom Paper Title in Header Navigation */
+.viewer-paper-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+    animation: fadeIn 0.4s ease;
+}
+
+.paper-title-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--ink-black);
+    color: var(--paper-white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 10px;
+    border-radius: 0px;
+    white-space: nowrap;
+    border: 1px solid var(--ink-black);
+}
+
+.paper-title-badge svg {
+    flex-shrink: 0;
+    stroke: var(--paper-white);
+}
+
+.paper-title-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink-black);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-style: italic;
+}
+

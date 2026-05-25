@@ -1,18 +1,21 @@
-# Panduan Penggunaan Template IEEE Conference Paper - Pure Markdown
+# Panduan Penggunaan Template Paper Akademis - Pure Markdown
 
-Selamat datang di template **IEEE Conference Paper** berbasis **pure Markdown**! 
+Selamat datang di repositori template paper akademis berbasis **pure Markdown**! Repositori ini menyediakan template dengan tingkat kesamaan (fidelity) tinggi yang dilengkapi dengan stylesheet CSS canggih untuk **mensimulasikan kertas cetak PDF fisik asli** langsung pada panel Preview VS Code Anda (kertas melayang, margin standar penerbit, font presisi, dan layout profesional).
 
-Template ini telah dilengkapi dengan stylesheet CSS canggih yang **mensimulasikan kertas cetak PDF fisik asli** langsung pada panel Preview VS Code Anda (kertas putih melayang, margin standar IEEE, teks 2 kolom, dan font Times New Roman).
-
-Dokumen ini berisi panduan lengkap mengenai cara menulis, menggunakan rumus, menyusun gambar, hingga cara mengekspor dokumen ini.
+Saat ini, repositori memiliki empat template utama:
+1. **[IEEE Conference Paper Template](file:///d:/Project/Paper%20Template/ieee_conference/template.md)** - Standar layout 2 kolom Times New Roman.
+2. **[Elsevier Journal Paper Template](file:///d:/Project/Paper%20Template/elsevier_journal/template.md)** - Standar layout jurnal A4 1 kolom (ScienceDirect style) dengan grid abstrak.
+3. **[ACM Conference Paper Template](file:///d:/Project/Paper%20Template/acm_conference/template.md)** - Standar layout SIGCONF 2 kolom (Letter size) menggunakan font Libertine & Biolinum.
+4. **[MDPI Journal Paper Template](file:///d:/Project/Paper%20Template/mdpi_journal/template.md)** - Standar layout jurnal A4 dengan sidebar info artikel di kolom kiri, font Palatino Linotype, dan aksen hijau khas MDPI.
 
 ---
 
-## 🚀 1. Cara Mengaktifkan Preview Layout 2 Kolom
+## 🚀 1. Cara Mengaktifkan Preview Layout Fisik
 
 Untuk melihat keindahan sesungguhnya dari template ini (simulasi kertas PDF melayang di atas latar belakang abu-abu):
-1. Buka file **[ieee_conference_template.md](file:///d:/Project/Paper%20Template/ieee_conference_template.md)** di VS Code.
-2. Di pojok kanan atas editor, klik ikon **"Open Preview to the Side"** (ikon dokumen dengan simbol kaca pembesar di atasnya).
+1. Buka file template pilihan Anda: **[ieee_conference/template.md](file:///d:/Project/Paper%20Template/ieee_conference/template.md)**, **[elsevier_journal/template.md](file:///d:/Project/Paper%20Template/elsevier_journal/template.md)**, **[acm_conference/template.md](file:///d:/Project/Paper%20Template/acm_conference/template.md)**, atau **[mdpi_journal/template.md](file:///d:/Project/Paper%20Template/mdpi_journal/template.md)**.
+
+2. Di pojok kanan atas editor VS Code, klik ikon **"Open Preview to the Side"** (ikon dokumen dengan simbol kaca pembesar di atasnya).
 3. Atau, tekan tombol pintasan: 
    * **`Ctrl + Shift + V`** (Windows)
    * **`Cmd + Shift + V`** (Mac)
@@ -140,23 +143,50 @@ Ini akan otomatis menghasilkan format daftar pustaka yang sangat rapi dan presis
 
 ---
 
-## 💾 6. Cara Ekspor ke PDF / Microsoft Word
+## 🌐 6. Fitur Baru: Dynamic Web Previewer & GitHub Pages Support
+
+Repositori ini sekarang dilengkapi dengan **Academic Blueprint Suite** ([index.html](file:///d:/Project/Paper%20Template/index.html)), sebuah Single Page Application (SPA) berbasis web murni yang sangat responsif dan premium. Fitur ini memungkinkan Anda atau siapa pun untuk melihat preview interaktif dari seluruh template paper langsung melalui web browser!
+
+### Keunggulan Fitur Ini:
+* **Dashboard Modern:** Beranda interaktif dengan visual *dark mode* berkelas, kartu representasi setiap template, hover glowing, dan micro-animation.
+* **Viewer Dinamis:** Bar navigasi tab terpadu untuk berganti template (IEEE, ACM, Elsevier, MDPI) secara cepat, panel bantuan melayang, dan notifikasi salin instan.
+* **Cetak PDF Langsung:** Tombol *Cetak PDF* akan langsung memicu menu print browser Anda untuk menghasilkan file PDF paper fisik yang 100% presisi (berkat media print stylesheet bawaan).
+* **Salin & Download Instan:** Anda dapat menyalin kode draf Markdown, mengunduh file `.md` secara langsung, atau melihat *source code*-nya dari halaman preview web.
+
+### Cara Menjalankan Secara Lokal:
+Karena pembatasan keamanan browser (CORS Policy), Anda tidak bisa membuka file `index.html` langsung dari file explorer (`file://`). Anda harus menjalankannya lewat server web lokal:
+1. Buka folder proyek ini di **VS Code**.
+2. Klik kanan file `index.html` dan pilih **Open with Live Server** (memerlukan extension Live Server).
+3. Halaman preview interaktif premium akan otomatis terbuka di browser Anda!
+
+### Cara Deploy ke GitHub Pages:
+Agar draf paper Anda bisa diakses secara global:
+1. Push proyek ini ke repositori **GitHub** Anda.
+2. Buka halaman repositori Anda di GitHub, pilih tab **Settings** -> **Pages**.
+3. Di bawah bagian **Build and deployment**, ubah Source menjadi **Deploy from a branch**.
+4. Pilih branch `main` (atau branch utama Anda) dan folder `/ (root)`, lalu klik **Save**.
+5. Tunggu 1-2 menit, GitHub Pages Anda siap diakses di: `https://<username-anda>.github.io/<nama-repo>/`
+
+---
+
+## 💾 7. Cara Ekspor ke PDF / Microsoft Word
 
 Ketika draf paper Markdown Anda selesai ditulis, Anda bisa mengekspornya ke dokumen final dengan cara:
 
 ### Cara 1: Ekspor PDF Langsung lewat VS Code (Sangat Direkomendasikan)
 1. Instal ekstensi VS Code bernama **Markdown PDF**.
-2. Buka file draf Anda (`ieee_conference_template.md`).
-3. Klik kanan di dalam kode dokumen, lalu pilih **Markdown PDF: Export (pdf)**.
-4. File PDF berukuran Letter standard IEEE dengan layout 2-kolom persis seperti di preview akan langsung terbuat di folder yang sama!
+2. Buka file draf Anda (`ieee_conference/template.md`, `elsevier_journal/template.md`, `acm_conference/template.md`, atau `mdpi_journal/template.md`).
 
-### Cara 2: Copy-Paste ke Microsoft Word Resmi IEEE
-Jika penyelenggara konferensi mewajibkan file dalam bentuk `.docx` / Microsoft Word:
+3. Klik kanan di dalam kode dokumen, lalu pilih **Markdown PDF: Export (pdf)**.
+4. File PDF berukuran standar (Letter untuk IEEE, A4 untuk Elsevier) dengan layout persis seperti di preview akan langsung dibuat di folder yang sama!
+
+### Cara 2: Copy-Paste ke Microsoft Word Resmi
+Jika penerbit/panitia mewajibkan file dalam bentuk `.docx` / Microsoft Word:
 1. Buka preview Markdown Anda di VS Code (`Ctrl + Shift + V`).
 2. Tekan `Ctrl + A` lalu `Ctrl + C` (Copy) seluruh tampilan preview yang rapi itu.
-3. Buka dokumen kosong template resmi Word IEEE yang diunduh dari situs IEEE.
+3. Buka dokumen kosong template resmi Word (IEEE / Elsevier) yang Anda unduh dari situs resmi penerbit.
 4. Tekan `Ctrl + V` (Paste). Semua struktur Heading, Bold, Tabel, dan Persamaan matematika Anda akan otomatis teraplikasikan ke gaya Microsoft Word tanpa berantakan!
 
 ---
 
-*Selamat menulis! Draf Anda sekarang siap diubah menjadi paper konferensi tingkat dunia!*
+*Selamat menulis! Draf Anda sekarang siap diubah menjadi paper berkelas dunia!*

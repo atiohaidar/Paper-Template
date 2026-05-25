@@ -1,0 +1,318 @@
+/* ================================================================
+   🏫 RETRO CLASSROOM CHALKBOARD THEME (16:9 PRESENTATION)
+   Designed by Antigravity AI — Built for Native VS Code Preview
+   ================================================================
+   Tema ini mensimulasikan papan tulis hijau sekolah klasik 
+   lengkap dengan bingkai kayu, tekstur kapur, dan font tulis tangan.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Patrick+Hand&family=Fira+Code:wght@400;500&display=swap');
+
+body {
+    background-color: #1e222b !important; /* Latar belakang editor preview */
+    margin: 0 !important;
+    padding: 40px 0 !important;
+}
+
+.slide {
+    background-color: #1a3026 !important;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 80%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 35px 35px, 35px 35px !important; /* Tekstur grid kotak-kotak tipis matematika */
+    
+    width: 10in; /* Lebar standar slide widescreen */
+    height: 5.625in; /* Tinggi standar rasio 16:9 */
+    margin: 0 auto 40px auto !important;
+    padding: 0.5in 0.6in !important; /* Dipersempit agar area konten vertikal bertambah luas */
+    
+    /* Bingkai Kayu Sekolah Premium */
+    border: 12px solid #5d4037 !important; 
+    border-radius: 8px !important;
+    box-shadow: 
+        0 15px 40px rgba(0,0,0,0.7),
+        inset 0 0 20px rgba(0,0,0,0.5) !important;
+        
+    box-sizing: border-box;
+    color: #f5f5f5 !important;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14pt; /* Disesuaikan agar tulisan aman tidak meluap */
+    line-height: 1.5;
+}
+
+/* --- ORNAMEN HEADER & FOOTER INTERNAL SLIDE --- */
+.slide-header {
+    position: absolute;
+    top: 0.2in;
+    left: 0.6in;
+    right: 0.6in;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 10pt;
+    color: rgba(255, 255, 255, 0.25);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.1);
+    padding-bottom: 3px;
+}
+
+.slide-footer {
+    position: absolute;
+    bottom: 0.2in;
+    left: 0.6in;
+    right: 0.6in;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 10pt;
+    color: rgba(255, 255, 255, 0.25);
+    display: flex;
+    justify-content: space-between;
+    border-top: 2px dashed rgba(255, 255, 255, 0.1);
+    padding-top: 3px;
+}
+
+/* --- ATURAN TYPOGRAPHY SLIDE --- */
+.slide h1, .slide h2, .slide h3, .slide h4 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Judul Slide Utama (Gaya Tulisan Kapur Kuning) */
+.slide h2.title {
+    font-size: 24pt;
+    color: #fff5ad !important;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.2) !important;
+    margin-bottom: 12px;
+    margin-top: 0px; /* Dihilangkan agar tidak memakan spasi atas */
+    display: block;
+    border: none !important;
+}
+
+.slide p, .slide li {
+    color: #e2e8f0 !important; /* Putih Kapur Bersih */
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+/* Tulisan Kapur Merah Muda untuk Penekanan Tebal */
+.slide strong {
+    color: #ffadad !important; 
+    font-weight: 600;
+}
+
+.slide ul {
+    margin-top: 6px;
+    padding-left: 25px;
+}
+
+.slide li {
+    margin-bottom: 8px;
+}
+.slide li::marker {
+    color: #ffd3ad !important; /* Bullet kapur jingga */
+}
+
+/* Link Styling */
+.slide a {
+    color: #adffff !important; /* Kapur Biru Muda */
+    text-decoration: underline dashed;
+}
+.slide a:hover {
+    color: #fff5ad !important;
+}
+
+/* --- TATA LETAK KHUSUS (LAYOUTS) --- */
+
+/* 1. Cover Slide (.cover) */
+.slide.cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06) 0%, transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px) !important;
+}
+
+.slide.cover h1 {
+    font-size: 30pt;
+    color: #ffffff !important;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.3) !important;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.slide.cover h3 {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 14pt;
+    color: #fff5ad !important;
+    font-weight: normal;
+    margin-bottom: 25px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.slide.cover .meta {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 13pt;
+    color: #e2e8f0;
+    line-height: 1.4;
+    background: rgba(0,0,0,0.15);
+    padding: 10px 20px;
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+}
+
+/* 2. Sabak Tulis Mini / Hand-held Chalkboard Cards (.cards) */
+.slide .card-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 12px;
+}
+
+.slide .card {
+    background-color: #1e1e1e !important; /* Slate Slate Gray gelap */
+    border: 4px solid #8d6e63 !important; /* Bingkai Kayu Lebih Muda */
+    border-radius: 12px !important;
+    padding: 12px 18px;
+    box-shadow: 
+        0 6px 12px rgba(0,0,0,0.5),
+        inset 0 0 8px rgba(0,0,0,0.8) !important;
+}
+
+.slide .card h4 {
+    color: #fff5ad !important;
+    font-size: 13pt;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.slide .card p {
+    font-size: 11pt;
+    color: #d1d5db !important;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* 3. Split Grid (.split) */
+.slide .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 12px;
+}
+.slide .columns > div:first-child {
+    border-right: 2px dashed rgba(255, 255, 255, 0.15) !important; /* Garis kapur pemisah tengah */
+    padding-right: 20px;
+}
+.slide .columns h3 {
+    font-size: 15pt;
+    color: #ffd3ad;
+    margin-bottom: 8px;
+}
+.slide .columns p, .slide .columns li {
+    font-size: 12pt;
+}
+
+/* 4. Slide Transisi Terang/Kuning Kapur (.accent) */
+.slide.accent {
+    background-color: #fff5ad !important; /* Kapur Kuning Lembut */
+    background-image: none !important;
+    color: #1a3026 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 12px solid #5d4037 !important;
+}
+
+.slide.accent h1 {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 34pt;
+    color: #1a3026 !important;
+    font-weight: normal;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.slide.accent p {
+    color: rgba(26, 48, 38, 0.8) !important;
+    font-size: 15pt;
+    font-weight: 500;
+    max-width: 85%;
+}
+
+/* --- UI ELEMENTS --- */
+.slide code {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85em;
+    background-color: #111827 !important;
+    border-radius: 6px;
+    color: #ffadad !important;
+    padding: 2px 6px;
+}
+
+.slide pre {
+    background-color: #111827 !important;
+    border: 3px solid #8d6e63 !important; /* Kotak kayu untuk editor kode */
+    border-radius: 12px;
+    padding: 15px !important;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+    margin-top: 10px;
+}
+
+.slide pre code {
+    color: #e5e7eb !important;
+    background: none !important;
+    padding: 0;
+}
+
+/* Table styling (Papan Skor / List) */
+.slide table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13pt;
+    margin-top: 15px;
+}
+.slide th {
+    border-bottom: 3px dashed rgba(255, 255, 255, 0.3);
+    color: #fff5ad;
+    text-align: left;
+    padding: 8px;
+    font-weight: 600;
+}
+.slide td {
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    color: #e2e8f0;
+}
+
+/* --- OPTIMASI PRINT KE PDF (LANDSCAPE) --- */
+@media print {
+    body {
+        background-color: #1a3026 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .slide {
+        width: 10in !important;
+        height: 5.625in !important;
+        margin: 0 auto !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        page-break-inside: avoid;
+    }
+    @page {
+        size: 10in 5.625in;
+        margin: 0 !important;
+    }
+}

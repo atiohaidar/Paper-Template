@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Blueprint Suite</title>
+
+    <!-- Google Fonts: Outfit (UI), Fira Code (Monospace), Playfair Display (Serif Accent) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Marked.js: Parser Markdown yang Cepat -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- KaTeX: Render Matematika LaTeX Super Cepat -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Custom Stylesheet Eksternal (Dashboard & Viewer UI) -->
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+
+<body class="dashboard-active">
+
+    <!-- =============================================================================
+       DASHBOARD VIEW (HOMEPAGE)
+       ============================================================================= -->
+    <div id="dashboard-view" class="dashboard-container">
+
+        <!-- Header Brand (Editorial Cover Style) -->
+        <header class="brand-header">
+            <!-- <span class="brand-badge">Katalog Karya Ilmiah • Volume I • Edisi 2026</span> -->
+            <h1 class="brand-title">Template "Paper" dengan Markdown</h1>
+            <p class="brand-subtitle">Biar bisa diedit AI dengan mudah, dan di preview dengan mudah
+            </p>
+        </header>
+
+        <!-- Templates Cards Grid -->
+        <main class="cards-grid">
+
+            <!-- Card 1: IEEE -->
+            <div class="template-card ieee-card" onclick="openPaper('ieee')">
+                <div class="card-top">
+                    <div class="card-icon">I</div>
+                    <span class="card-badge">IEEE Conference</span>
+                    <h2 class="card-title">IEEE Layout</h2>
+                    <p class="card-desc">Standar layout paper konferensi legendaris dengan grid dua kolom yang sangat
+                        padat dan presisi menggunakan font Times New Roman.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Times New Roman</span>
+                        <span class="card-tag">Double Column</span>
+                        <span class="card-tag">US Letter</span>
+                    </div>
+                </div>
+                <div class="card-bottom">
+                    <button class="btn-view">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        Buka Preview
+                    </button>
+                    <div class="btn-secondary-area">
+                        <button class="btn-sec" onclick="event.stopPropagation(); viewCode('ieee')">
+                            📄 Lihat Kode
+                        </button>
+                        <button class="btn-sec" onclick="event.stopPropagation(); downloadMd('ieee')">
+                            💾 Unduh MD
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: ACM -->
+            <div class="template-card acm-card" onclick="openPaper('acm')">
+                <div class="card-top">
+                    <div class="card-icon">A</div>
+                    <span class="card-badge">ACM SIGCONF</span>
+                    <h2 class="card-title">ACM SIGCONF</h2>
+                    <p class="card-desc">Format prosiding konferensi SIG-series yang prestisius, dilengkapi kotak
+                        lisensi khas ACM, font Libertine & Biolinum.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Linux Libertine</span>
+                        <span class="card-tag">SIGCONF</span>
+                        <span class="card-tag">Double Column</span>
+                    </div>
+                </div>
+                <div class="card-bottom">
+                    <button class="btn-view">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        Buka Preview
+                    </button>
+                    <div class="btn-secondary-area">
+                        <button class="btn-sec" onclick="event.stopPropagation(); viewCode('acm')">
+                            📄 Lihat Kode
+                        </button>
+                        <button class="btn-sec" onclick="event.stopPropagation(); downloadMd('acm')">
+                            💾 Unduh MD
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Elsevier -->
+            <div class="template-card elsevier-card" onclick="openPaper('elsevier')">
+                <div class="card-top">
+                    <div class="card-icon">E</div>
+                    <span class="card-badge">Elsevier Journal</span>
+                    <h2 class="card-title">Elsevier Style</h2>
+                    <p class="card-desc">Simulasi A4 ScienceDirect modern. Memiliki pembagian grid unik untuk info
+                        artikel, keyword, dan ringkasan abstrak satu kolom.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">A4 Paper</span>
+                        <span class="card-tag">ScienceDirect</span>
+                        <span class="card-tag">Split Abstract</span>
+                    </div>
+                </div>
+                <div class="card-bottom">
+                    <button class="btn-view">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        Buka Preview
+                    </button>
+                    <div class="btn-secondary-area">
+                        <button class="btn-sec" onclick="event.stopPropagation(); viewCode('elsevier')">
+                            📄 Lihat Kode
+                        </button>
+                        <button class="btn-sec" onclick="event.stopPropagation(); downloadMd('elsevier')">
+                            💾 Unduh MD
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: MDPI -->
+            <div class="template-card mdpi-card" onclick="openPaper('mdpi')">
+                <div class="card-top">
+                    <div class="card-icon">M</div>
+                    <span class="card-badge">MDPI Journal</span>
+                    <h2 class="card-title">MDPI Sensors</h2>
+                    <p class="card-desc">Replikasi jurnal open-access dengan arsitektur sidebar metadata artikel khas
+                        kolom kiri, font Palatino, dan aksen hijau solid.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Palatino Linotype</span>
+                        <span class="card-tag">A4 Grid Sidebar</span>
+                        <span class="card-tag">CC-BY 4.0</span>
+                    </div>
+                </div>
+                <div class="card-bottom">
+                    <button class="btn-view">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        Buka Preview
+                    </button>
+                    <div class="btn-secondary-area">
+                        <button class="btn-sec" onclick="event.stopPropagation(); viewCode('mdpi')">
+                            📄 Lihat Kode
+                        </button>
+                        <button class="btn-sec" onclick="event.stopPropagation(); downloadMd('mdpi')">
+                            💾 Unduh MD
+                        </button>
+                    </div>
+                </div>
+
+        </main>
+
+        <!-- Premium Custom Manuscript Loading System -->
+        <section class="custom-load-section">
+            <h2 class="custom-load-title">Muat Naskah Kustom Anda</h2>
+            <p class="custom-load-subtitle">Simulasikan tulisan Anda sendiri. Anda dapat memasukkan URL naskah Markdown,
+                mengunggah berkas .md dari komputer, atau menempel teks Markdown secara langsung.</p>
+
+            <!-- Dashboard Tab Selector -->
+            <div class="dashboard-tabs">
+                <div class="dashboard-tab-item active" id="db-tab-url" onclick="switchDashboardTab('url')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    URL Markdown
+                </div>
+                <div class="dashboard-tab-item" id="db-tab-upload" onclick="switchDashboardTab('upload')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Unggah Berkas (.md)
+                </div>
+                <div class="dashboard-tab-item" id="db-tab-paste" onclick="switchDashboardTab('paste')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                    </svg>
+                    Tempel Markdown
+                </div>
+            </div>
+
+            <!-- Tab Content 1: URL -->
+            <div id="tab-content-url" class="dashboard-tab-content active">
+                <div class="custom-url-form">
+                    <input type="url" id="custom-md-url"
+                        placeholder="https://raw.githubusercontent.com/username/repo/branch/file.md" required>
+                    <button onclick="loadCustomUrl()">Proses URL</button>
+                </div>
+                <p class="tab-help-text">Masukkan URL "Raw" Markdown (.md) Anda dari GitHub, GitLab, atau server lain
+                    yang mendukung CORS.</p>
+            </div>
+
+            <!-- Tab Content 2: Upload -->
+            <div id="tab-content-upload" class="dashboard-tab-content">
+                <div class="custom-upload-area" id="drop-zone">
+                    <input type="file" id="custom-md-file" accept=".md,.markdown,.txt" style="display: none;"
+                        onchange="handleFileUpload(event)">
+                    <div class="upload-icon-wrap">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <span class="upload-primary-text">Pilih berkas Markdown Anda dari komputer</span>
+                    <span class="upload-secondary-text">atau seret & letakkan berkas (.md) di area ini</span>
+                    <span class="upload-file-display" id="upload-file-name" style="display: none;"></span>
+                </div>
+            </div>
+
+            <!-- Tab Content 3: Paste -->
+            <div id="tab-content-paste" class="dashboard-tab-content">
+                <div class="custom-paste-form">
+                    <textarea id="custom-md-paste"
+                        placeholder="# Judul Paper Anda&#10;&#10;## Abstrak&#10;Tuliskan naskah dalam format Markdown Anda di sini. Anda juga bisa menulis persamaan matematika KaTeX seperti $E = mc^2$ atau $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$.&#10;&#10;## I. Pendahuluan&#10;Isi pendahuluan Anda di sini..."></textarea>
+                    <button onclick="loadPasteMarkdown()">Render Preview</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>© 2026 Academic Blueprint Suite. Dibuat untuk visualisasi penulisan berkualitas tinggi.</p>
+        </footer>
+
+    </div>
+
+    <!-- =============================================================================
+       INTERACTIVE VIEWER VIEW
+       ============================================================================= -->
+    <div id="viewer-view" class="viewer-container">
+
+        <!-- Viewer Sticky Header -->
+        <nav class="viewer-nav">
+            <div class="nav-left">
+                <button class="btn-back" onclick="backToDashboard()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6"></path>
+                    </svg>
+                    Beranda
+                </button>
+                <!-- Custom Paper Title Indicator (Tampil hanya untuk naskah kustom) -->
+                <div class="viewer-paper-title" id="viewer-paper-title" style="display: none; margin-left: 12px;">
+                    <span class="paper-title-badge">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        Naskah Kustom
+                    </span>
+                    <span class="paper-title-text" id="paper-title-text">Memuat draf naskah...</span>
+                </div>
+            </div>
+
+            <!-- Segmented Control Tabs -->
+            <div class="nav-tabs" id="viewer-nav-tabs">
+                <div class="nav-tab-item ieee-tab" id="tab-ieee" onclick="switchPaper('ieee')">IEEE</div>
+                <div class="nav-tab-item acm-tab" id="tab-acm" onclick="switchPaper('acm')">ACM</div>
+                <div class="nav-tab-item elsevier-tab" id="tab-elsevier" onclick="switchPaper('elsevier')">Elsevier
+                </div>
+                <div class="nav-tab-item mdpi-tab" id="tab-mdpi" onclick="switchPaper('mdpi')">MDPI</div>
+            </div>
+
+            <div class="nav-right">
+                <button class="btn-action btn-copy" onclick="copyCurrentMarkdown()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    Salin MD
+                </button>
+                <button class="btn-action btn-print" onclick="window.print()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 9V2h12v7"></path>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect width="12" height="8" x="6" y="14"></rect>
+                    </svg>
+                    Cetak PDF
+                </button>
+            </div>
+        </nav>
+
+        <!-- Paper Viewport -->
+        <div class="paper-render-viewport">
+            <div id="paper-content-area"></div>
+        </div>
+
+        <!-- Floating Info Widget -->
+        <div class="help-widget">
+            <button class="btn-help-trigger" onclick="toggleHelpPanel()">ℹ️</button>
+            <div class="help-panel" id="help-panel">
+                <div class="help-title">
+                    <span>💡 Cara Ekspor Dokumen</span>
+                </div>
+                <div class="help-step">
+                    <span class="step-num">1</span>
+                    <span class="step-content">Gunakan extension <strong>Markdown PDF</strong> di VS Code untuk ekspor
+                        langsung menjadi PDF layout cetak fisik.</span>
+                </div>
+                <div class="help-step">
+                    <span class="step-num">2</span>
+                    <span class="step-content">Atau cetak langsung via browser dengan menekan tombol <strong>Cetak
+                            PDF</strong> di atas (Gunakan <i>Save as PDF</i>).</span>
+                </div>
+                <div class="help-step">
+                    <span class="step-num">3</span>
+                    <span class="step-content">Untuk MS Word: copy draf dari halaman preview ini (<strong>Ctrl+A ->
+                            Ctrl+C</strong>) lalu paste ke dokumen Word Anda. Format heading, persamaan, dan tabel akan
+                        otomatis teraplikasi rapi!</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-notify" id="toast">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <path d="m9 11 3 3L22 4"></path>
+        </svg>
+        <span id="toast-message">Teks Markdown Berhasil Disalin!</span>
+    </div>
+
+    <!-- =============================================================================
+       PREMIUM MODAL VIEW CODE
+       ============================================================================= -->
+    <div class="modal-overlay" id="code-modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    Source Code Markdown
+                </h3>
+                <button class="btn-close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea class="code-textarea" id="modal-textarea" readonly></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-sec" onclick="copyModalCode()">
+                    📋 Salin Kode
+                </button>
+                <button class="btn-action btn-print" onclick="closeModal()">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================================================
+       LOGIC & DYNAMIC PAGE ROUTER
+       ============================================================================= -->
+    <script>
+        const fileMapping = {
+            ieee: 'ieee_conference/template.md',
+            acm: 'acm_conference/template.md',
+            elsevier: 'elsevier_journal/template.md',
+            mdpi: 'mdpi_journal/template.md'
+        };
+
+        let currentActivePaper = 'ieee';
+        let cachedMarkdown = {};
+
+        // Mouse Spotlight Effect on Cards
+        document.querySelectorAll('.template-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+
+        // 1. Router Utama: Deteksi perubahan halaman berdasarkan hash & query param
+        async function route() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const paper = urlParams.get('paper');
+            const customUrl = urlParams.get('url');
+            const isLocal = urlParams.get('source') === 'local';
+
+            if (customUrl || isLocal || (paper && fileMapping[paper])) {
+                // Sembunyikan Dashboard, Tampilkan Viewer
+                document.getElementById('dashboard-view').style.display = 'none';
+                document.getElementById('viewer-view').style.display = 'block';
+                document.body.className = 'viewer-active';
+
+                if (customUrl || isLocal) {
+                    // Sembunyikan pilihan template (IEEE, ACM, dll.) jika naskah berasal dari luar / kustom
+                    document.getElementById('viewer-nav-tabs').style.display = 'none';
+                    document.getElementById('viewer-paper-title').style.display = 'flex';
+                    if (isLocal) {
+                        const localName = sessionStorage.getItem('customMarkdownName') || 'Naskah Kustom';
+                        document.getElementById('paper-title-text').innerText = localName;
+                        document.getElementById('paper-title-text').title = localName;
+                    } else {
+                        document.getElementById('paper-title-text').innerText = 'Memuat naskah kustom...';
+                    }
+                } else {
+                    // Tampilkan pilihan template (IEEE, ACM, dll.) hanya untuk template bawaan local
+                    document.getElementById('viewer-nav-tabs').style.display = 'flex';
+                    document.getElementById('viewer-paper-title').style.display = 'none';
+                }
+
+                // Jika ada customUrl/isLocal tapi tidak ada paper style, default ke 'ieee'
+                const styleKey = paper && fileMapping[paper] ? paper : 'ieee';
+                await renderPaper(styleKey, customUrl);
+            } else {
+                // Tampilkan Dashboard, Sembunyikan Viewer
+                document.getElementById('dashboard-view').style.display = 'flex';
+                document.getElementById('viewer-view').style.display = 'none';
+                document.body.className = 'dashboard-active';
+
+                // Reset tab styles
+                document.querySelectorAll('.nav-tab-item').forEach(t => t.classList.remove('active'));
+            }
+        }
+
+        // 2. Render Paper Akademis terpilih secara dinamis
+        async function renderPaper(key, customUrl = null) {
+            currentActivePaper = key;
+            const container = document.getElementById('paper-content-area');
+            container.innerHTML = `<div style="display:flex; justify-content:center; align-items:center; height:300px; color:#1c1917; font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:600;">Memproses draf naskah...</div>`;
+
+            // Atur visual tab yang aktif
+            document.querySelectorAll('.nav-tab-item').forEach(t => {
+                t.classList.remove('active');
+            });
+            const activeTab = document.getElementById(`tab-${key}`);
+            if (activeTab) activeTab.classList.add('active');
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const isLocal = urlParams.get('source') === 'local';
+
+            const fetchUrl = customUrl ? customUrl : fileMapping[key];
+            const folderPath = fileMapping[key].substring(0, fileMapping[key].lastIndexOf('/'));
+
+            try {
+                // Fetch konten markdown
+                let markdown = '';
+                if (isLocal) {
+                    markdown = sessionStorage.getItem('customMarkdown') || '';
+                } else if (!customUrl && cachedMarkdown[key]) {
+                    markdown = cachedMarkdown[key];
+                } else {
+                    const response = await fetch(fetchUrl);
+                    if (!response.ok) throw new Error('File template gagal diakses.');
+                    markdown = await response.text();
+
+                    if (!customUrl) cachedMarkdown[key] = markdown; // cache
+                }
+
+                // Cari dan kumpulkan semua stylesheet relatif di dalam markdown secara dinamis
+                const linkRegex = /<link[^>]+href=["']([^"']+)["'][^>]*>/gi;
+                let match;
+                const cssFilesToFetch = [];
+
+                while ((match = linkRegex.exec(markdown)) !== null) {
+                    const originalTag = match[0];
+                    const href = match[1];
+
+                    // Hanya deteksi stylesheet relatif (bukan CDN Google Fonts atau KaTeX)
+                    const isRelative = !href.startsWith('http://') && !href.startsWith('https://') && !href.startsWith('//');
+                    const isCss = originalTag.includes('rel="stylesheet"') || href.endsWith('.css');
+
+                    if (isRelative && isCss) {
+                        cssFilesToFetch.push({
+                            originalTag: originalTag,
+                            href: href
+                        });
+                    }
+                }
+
+                // Lakukan pembersihan dan pemetaan CSS dinamis
+                cssFilesToFetch.forEach(item => {
+                    const cleanHref = item.href.replace(/^\.\//, '');
+                    if (!customUrl && !isLocal) {
+                        // Jika lokal: arahkan link relatif ke folder template yang benar
+                        const newHref = `./${folderPath}/${cleanHref}`;
+                        markdown = markdown.replace(item.originalTag, item.originalTag.replace(item.href, newHref));
+                    } else {
+                        // Jika Custom URL atau Unggah/Tempel: hapus link relatif agar tidak memicu error ERR_CONNECTION_REFUSED
+                        markdown = markdown.replace(item.originalTag, '');
+                    }
+                });
+
+                // Render Markdown -> HTML
+                const html = marked.parse(markdown);
+                container.innerHTML = html;
+
+                // Tampilkan judul dinamis jika custom URL aktif
+                if (customUrl) {
+                    let paperTitle = 'Naskah Kustom';
+                    // Cari <h1> pertama atau judul di div .ieee-title / .acm-title dll jika h1 tidak ada
+                    const h1Element = container.querySelector('h1') ||
+                        container.querySelector('.ieee-title') ||
+                        container.querySelector('.acm-title') ||
+                        container.querySelector('.elsevier-title') ||
+                        container.querySelector('.mdpi-title');
+
+                    if (h1Element) {
+                        paperTitle = h1Element.textContent.trim().replace(/\*+$/, ''); // Bersihkan asterisks di ujung
+                    }
+
+                    document.getElementById('paper-title-text').innerText = paperTitle;
+                    document.getElementById('paper-title-text').title = paperTitle; // Tooltip saat di-hover
+                } else if (isLocal) {
+                    // Coba deteksi judul dari isi Markdown yang diunggah/ditempel
+                    let paperTitle = sessionStorage.getItem('customMarkdownName') || 'Naskah Kustom';
+                    const h1Element = container.querySelector('h1') ||
+                        container.querySelector('.ieee-title') ||
+                        container.querySelector('.acm-title') ||
+                        container.querySelector('.elsevier-title') ||
+                        container.querySelector('.mdpi-title');
+
+                    if (h1Element) {
+                        const detectedTitle = h1Element.textContent.trim().replace(/\*+$/, '');
+                        if (detectedTitle && detectedTitle.length > 5) {
+                            paperTitle = detectedTitle;
+                        }
+                    }
+                    document.getElementById('paper-title-text').innerText = paperTitle;
+                    document.getElementById('paper-title-text').title = paperTitle;
+                }
+
+                // Render LaTeX Math menggunakan KaTeX
+                renderMathInElement(container, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+
+                // Tambahkan link stylesheet dinamis
+                const styleId = `dynamic-style-${key}`;
+
+                // Buang stylesheet dinamis sebelumnya agar tidak konflik
+                document.querySelectorAll(`[id^="dynamic-style-"]`).forEach(el => el.remove());
+                document.querySelectorAll(`[id^="dynamic-custom-style-"]`).forEach(el => el.remove());
+
+                // 1. Muat gaya dasar lokal sebagai fallback
+                const link = document.createElement('link');
+                link.id = styleId;
+                link.rel = 'stylesheet';
+                link.href = `./${folderPath}/style.css`;
+                container.appendChild(link);
+
+                // 2. Jika memuat Custom URL, fetch seluruh stylesheet kustom dinamis yang terdeteksi
+                // langsung dari raw.githubusercontent.com menggunakan CORS, lalu injeksikan sebagai <style> block
+                if (customUrl && cssFilesToFetch.length > 0) {
+                    const lastSlashIndex = customUrl.lastIndexOf('/');
+                    const baseUrl = lastSlashIndex !== -1 ? customUrl.substring(0, lastSlashIndex) : '';
+
+                    cssFilesToFetch.forEach(item => {
+                        const cleanHref = item.href.replace(/^\.\//, '');
+                        const absoluteCssUrl = `${baseUrl}/${cleanHref}`;
+                        const customStyleId = `dynamic-custom-style-${key}-${cleanHref.replace(/[^a-z0-9]/gi, '-')}`;
+
+                        fetch(absoluteCssUrl)
+                            .then(res => {
+                                if (res.ok) return res.text();
+                                throw new Error("Gagal memuat CSS.");
+                            })
+                            .then(cssText => {
+                                const styleEl = document.createElement('style');
+                                styleEl.id = customStyleId;
+                                styleEl.textContent = cssText;
+                                document.head.appendChild(styleEl);
+                            })
+                            .catch(err => {
+                                console.warn(`Gagal memuat CSS eksternal kustom dari ${absoluteCssUrl}, menggunakan stylesheet lokal bawaan.`, err);
+                            });
+                    });
+                }
+
+            } catch (err) {
+                container.innerHTML = `
+                    <div style="background:#ffffff; border: 3px double #1c1917; padding: 40px; text-align:center; max-width:600px; margin:40px auto; color:#1c1917; font-family:'Playfair Display', Georgia, serif;">
+                        <h3 style="color:#c2410c; margin-bottom:10px; font-size:1.4rem; font-weight:700;">Gagal Merender Naskah</h3>
+                        <p style="color:#57534e; font-size:0.95rem; line-height:1.6; margin-bottom:20px; font-style:italic;">
+                            Gagal memuat atau memproses berkas naskah dari:<br>
+                            <code style="word-break: break-all; font-family:'Fira Code', monospace; font-style:normal; font-size:0.8rem; background:rgba(28,25,23,0.03); padding:4px 8px; border:1px solid #d6d3d1; display:inline-block; margin-top:10px;">${fetchUrl}</code>
+                        </p>
+                        <p style="color:#57534e; font-size:0.85rem; border-top:1px dashed #78716c; padding-top:15px;">
+                            Pastikan Anda memasukkan URL "Raw" Markdown yang benar (contoh: GitHub Raw) dan penyedia URL tersebut mengizinkan akses CORS.
+                        </p>
+                    </div>
+                `;
+            }
+        }
+
+        // Navigasi Dashboard
+        function openPaper(key) {
+            const url = new URL(window.location);
+            url.searchParams.set('paper', key);
+            window.history.pushState({}, '', url);
+            route();
+        }
+
+        function switchPaper(key) {
+            const url = new URL(window.location);
+            url.searchParams.set('paper', key);
+            window.history.pushState({}, '', url);
+            route();
+        }
+
+        function backToDashboard() {
+            // Bersihkan stylesheet dinamis kustom agar tidak bocor kembali ke dashboard
+            document.querySelectorAll('[id^="dynamic-style-"]').forEach(el => el.remove());
+            document.querySelectorAll('[id^="dynamic-custom-style-"]').forEach(el => el.remove());
+
+            const url = new URL(window.location);
+            url.searchParams.delete('paper');
+            url.searchParams.delete('url');
+            url.searchParams.delete('source');
+            window.history.pushState({}, '', url);
+            route();
+        }
+
+        // ---------------------------------------------------------
+        // NEW FUNCTIONS FOR CUSTOM UPLOAD & PASTE
+        // ---------------------------------------------------------
+
+        // A. Fungsi ganti tab di dashboard
+        function switchDashboardTab(tabName) {
+            document.querySelectorAll('.dashboard-tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.dashboard-tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            const selectedTab = document.getElementById(`db-tab-${tabName}`);
+            if (selectedTab) selectedTab.classList.add('active');
+
+            const selectedContent = document.getElementById(`tab-content-${tabName}`);
+            if (selectedContent) selectedContent.classList.add('active');
+        }
+
+        // B. Fungsi unggah berkas
+        function handleFileUpload(event) {
+            const files = event.target.files;
+            if (files.length > 0) {
+                processFile(files[0]);
+            }
+        }
+
+        function processFile(file) {
+            const fileName = file.name;
+            const fileExtension = fileName.substring(fileName.lastIndexOf('.')).toLowerCase();
+            if (fileExtension !== '.md' && fileExtension !== '.markdown' && fileExtension !== '.txt') {
+                showToast("Silakan unggah berkas dengan format .md atau .txt.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const text = e.target.result;
+
+                // Simpan di sessionStorage
+                sessionStorage.setItem('customMarkdown', text);
+                sessionStorage.setItem('customMarkdownName', fileName.replace(/\.[^/.]+$/, ""));
+
+                // Arahkan ke preview
+                const url = new URL(window.location);
+                url.searchParams.delete('url');
+                url.searchParams.set('source', 'local');
+                url.searchParams.set('paper', 'ieee');
+                window.history.pushState({}, '', url);
+                route();
+
+                showToast("Berkas berhasil dimuat!");
+            };
+            reader.onerror = function () {
+                showToast("Gagal membaca berkas.");
+            };
+            reader.readAsText(file);
+        }
+
+        // C. Setup Drag and Drop
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('drop-zone');
+            if (!dropZone) return;
+
+            // Mencegah behavior bawaan browser saat menyeret berkas
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+
+            // Efek hover / dragover highlight
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
+            });
+
+            // Handle berkas saat dilepas
+            dropZone.addEventListener('drop', handleDrop, false);
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if (files.length > 0) {
+                    processFile(files[0]);
+                }
+            }
+        }
+
+        // D. Fungsi render dari tempel naskah
+        function loadPasteMarkdown() {
+            const pasteTextarea = document.getElementById('custom-md-paste');
+            const text = pasteTextarea.value.trim();
+
+            if (!text) {
+                showToast("Silakan tempel teks Markdown terlebih dahulu.");
+                return;
+            }
+
+            sessionStorage.setItem('customMarkdown', text);
+            sessionStorage.setItem('customMarkdownName', "Naskah Kustom (Tempel)");
+
+            const url = new URL(window.location);
+            url.searchParams.delete('url');
+            url.searchParams.set('source', 'local');
+            url.searchParams.set('paper', 'ieee');
+            window.history.pushState({}, '', url);
+            route();
+
+            showToast("Naskah berhasil dirender!");
+        }
+
+        // Fungsi untuk memproses URL kustom
+        function loadCustomUrl() {
+            const urlInput = document.getElementById('custom-md-url');
+            const targetUrl = urlInput.value.trim();
+
+            if (!targetUrl) {
+                showToast("Silakan masukkan URL naskah terlebih dahulu.");
+                return;
+            }
+
+            try {
+                new URL(targetUrl);
+            } catch (err) {
+                showToast("Format URL tidak valid.");
+                return;
+            }
+
+            const url = new URL(window.location);
+            url.searchParams.set('url', targetUrl);
+            url.searchParams.set('paper', 'ieee'); // default ke IEEE style
+            window.history.pushState({}, '', url);
+            route();
+        }
+
+        // Tampilkan/Sembunyikan Widget Help
+        function toggleHelpPanel() {
+            document.getElementById('help-panel').classList.toggle('active');
+        }
+
+        // Salin Konten Markdown
+        async function copyCurrentMarkdown() {
+            const key = currentActivePaper;
+            const urlParams = new URLSearchParams(window.location.search);
+            const customUrl = urlParams.get('url');
+            const isLocal = urlParams.get('source') === 'local';
+            const fetchUrl = customUrl ? customUrl : fileMapping[key];
+
+            try {
+                let markdown = '';
+                if (isLocal) {
+                    markdown = sessionStorage.getItem('customMarkdown') || '';
+                } else if (!customUrl && cachedMarkdown[key]) {
+                    markdown = cachedMarkdown[key];
+                } else {
+                    const response = await fetch(fetchUrl);
+                    markdown = await response.text();
+                }
+
+                await navigator.clipboard.writeText(markdown);
+                showToast("Teks Markdown Berhasil Disalin!");
+            } catch (err) {
+                showToast("Gagal menyalin teks.");
+            }
+        }
+
+        // Unduh File MD secara langsung
+        async function downloadMd(key) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const customUrl = urlParams.get('url');
+            const isLocal = urlParams.get('source') === 'local';
+            const fetchUrl = customUrl ? customUrl : fileMapping[key];
+
+            let fileName = 'manuscript.md';
+            if (customUrl) {
+                fileName = 'custom_manuscript.md';
+            } else if (isLocal) {
+                const localName = sessionStorage.getItem('customMarkdownName') || 'uploaded_manuscript';
+                fileName = `${localName}.md`.replace(/\s+/g, '_').toLowerCase();
+            } else {
+                fileName = fileMapping[key].split('/').pop();
+            }
+
+            try {
+                let markdown = '';
+                if (isLocal) {
+                    markdown = sessionStorage.getItem('customMarkdown') || '';
+                } else if (!customUrl && cachedMarkdown[key]) {
+                    markdown = cachedMarkdown[key];
+                } else {
+                    const response = await fetch(fetchUrl);
+                    markdown = await response.text();
+                }
+
+                const blob = new Blob([markdown], { type: 'text/markdown' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`Mengunduh ${fileName}...`);
+            } catch (err) {
+                showToast("Gagal mengunduh file.");
+            }
+        }
+
+        // Lihat Code di Premium Modal
+        async function viewCode(key) {
+            document.getElementById('modal-title').innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                Source Code: ${fileMapping[key]}
+            `;
+            const textarea = document.getElementById('modal-textarea');
+            textarea.value = "Memuat kode...";
+            document.getElementById('code-modal').classList.add('active');
+
+            try {
+                let markdown = '';
+                if (cachedMarkdown[key]) {
+                    markdown = cachedMarkdown[key];
+                } else {
+                    const response = await fetch(fileMapping[key]);
+                    markdown = await response.text();
+                    cachedMarkdown[key] = markdown;
+                }
+                textarea.value = markdown;
+            } catch (err) {
+                textarea.value = "Gagal memuat kode.";
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('code-modal').classList.remove('active');
+        }
+
+        async function copyModalCode() {
+            const textarea = document.getElementById('modal-textarea');
+            try {
+                await navigator.clipboard.writeText(textarea.value);
+                showToast("Kode Berhasil Disalin!");
+            } catch (err) {
+                showToast("Gagal menyalin kode.");
+            }
+        }
+
+        // Tampilkan Toast Notifikasi
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.add('active');
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // Close help panel on outside click
+        window.addEventListener('click', e => {
+            const helpWidget = document.querySelector('.help-widget');
+            if (helpWidget && !helpWidget.contains(e.target)) {
+                document.getElementById('help-panel').classList.remove('active');
+            }
+        });
+
+        // Event Listener Router
+        window.addEventListener('popstate', route);
+        window.addEventListener('DOMContentLoaded', () => {
+            route();
+            setupDragAndDrop();
+        });
+    </script>
+</body>
+
+</html>
