@@ -178,6 +178,39 @@
                     </div>
                 </div>
 
+            <!-- Card 5: Slides -->
+            <div class="template-card slides-card" onclick="openPaper('slides')">
+                <div class="card-top">
+                    <div class="card-icon">S</div>
+                    <span class="card-badge">Slide Presentation</span>
+                    <h2 class="card-title">EduGreen Slides</h2>
+                    <p class="card-desc">Format slide presentasi 16:9 premium dengan transisi warna cream-hijau pastel, fluid blobs, glassmorphism cards, dan alur implementasi yang estetik.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">16:9 Widescreen</span>
+                        <span class="card-tag">EduGreen Style</span>
+                        <span class="card-tag">HTML + CSS Slide</span>
+                    </div>
+                </div>
+                <div class="card-bottom">
+                    <button class="btn-view">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        Buka Preview
+                    </button>
+                    <div class="btn-secondary-area">
+                        <button class="btn-sec" onclick="event.stopPropagation(); viewCode('slides')">
+                            📄 Lihat Kode
+                        </button>
+                        <button class="btn-sec" onclick="event.stopPropagation(); downloadMd('slides')">
+                            💾 Unduh MD
+                        </button>
+                    </div>
+                </div>
+            </div>
+
         </main>
 
         <!-- Premium Custom Manuscript Loading System -->
@@ -300,6 +333,7 @@
                 <div class="nav-tab-item elsevier-tab" id="tab-elsevier" onclick="switchPaper('elsevier')">Elsevier
                 </div>
                 <div class="nav-tab-item mdpi-tab" id="tab-mdpi" onclick="switchPaper('mdpi')">MDPI</div>
+                <div class="nav-tab-item slides-tab" id="tab-slides" onclick="switchPaper('slides')">Slides</div>
             </div>
 
             <div class="nav-right">
@@ -404,7 +438,8 @@
             ieee: 'ieee_conference/template.md',
             acm: 'acm_conference/template.md',
             elsevier: 'elsevier_journal/template.md',
-            mdpi: 'mdpi_journal/template.md'
+            mdpi: 'mdpi_journal/template.md',
+            slides: 'slide_template_blueprint/template.md'
         };
 
         let currentActivePaper = 'ieee';

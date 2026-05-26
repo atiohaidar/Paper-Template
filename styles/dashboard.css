@@ -22,6 +22,7 @@
     --acm-accent: #1d4ed8;     /* Academic Blue */
     --elsevier-accent: #c2410c; /* ScienceDirect Rust */
     --mdpi-accent: #065f46;    /* Forest Green */
+    --slides-accent: #7ba352;   /* EduGreen Leaf */
     
     --border-classic: 1px solid var(--ink-light);
     --border-double: 4px double var(--ink-black);
@@ -233,6 +234,7 @@ a {
 .acm-card .card-badge { color: var(--acm-accent); border-color: var(--acm-accent); }
 .elsevier-card .card-badge { color: var(--elsevier-accent); border-color: var(--elsevier-accent); }
 .mdpi-card .card-badge { color: var(--mdpi-accent); border-color: var(--mdpi-accent); }
+.slides-card .card-badge { color: var(--slides-accent); border-color: var(--slides-accent); }
 
 .card-title {
     font-family: 'Playfair Display', Georgia, serif;
