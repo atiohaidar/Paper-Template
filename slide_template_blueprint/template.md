@@ -1,4 +1,6 @@
-<link rel="stylesheet" href="./style.css">
+<style>
+@import "style.css";
+</style>
 
 <!-- 
 ================================================================
@@ -6,30 +8,23 @@ SLIDE 1: COVER SLIDE / HALAMAN JUDUL
 ================================================================
 -->
 <div class="slide cover">
-<!-- Top Minimalist Brand Indicator -->
+<!-- Top Brand Indicator -->
 <div class="header-nav" style="border: none;">
 <div class="logo">
-<svg class="logo-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 22V12" />
-<path d="M12 12C12 12 7.5 9 7.5 5S12 2 12 2S12 2 12 5s4.5 4 4.5 7" />
-<path d="M12 15C12 15 17 14 19 11S20 7 20 7S20 7 17 8s-5 4-5 7" />
-</svg>
-<span>EduGreen Presentation</span>
+<span>Tren Perangkat Lunak</span>
 </div>
-<div class="slide-date" style="font-family: var(--font-accent); font-size: 10pt; font-weight: 600; opacity: 0.6;">Mei 2026</div>
+<div class="slide-date" style="font-family: var(--font-accent); font-size: 10pt; font-weight: 600; opacity: 0.6;">26 Mei 2026</div>
 </div>
 
 <!-- Centered Presentation Title & Presenter Info -->
 <div class="hero-container" style="grid-template-columns: 1fr; text-align: center; height: 100%; margin-top: 20px;">
 <div class="hero-left" style="align-items: center; text-align: center;">
-<h1 class="hero-title" style="font-size: 32pt; margin-bottom: 8px;">Tumbuh Bersama<br><span class="highlight">Pengetahuan Alam.</span></h1>
-<p class="hero-desc" style="max-width: 75%; font-size: 12pt; margin-bottom: 22px;">Panduan Konservasi Lingkungan, Edukasi Ekologi, dan Teknologi Monitoring Hijau</p>
+<h1 class="hero-title" style="font-size: 26pt; margin-bottom: 8px;">Copiloting The Future:<br>How GenAI Transforms <span class="highlight">Software Engineering</span></h1>
+
 
 <!-- Presenter Meta Box -->
 <div style="background: rgba(255, 255, 255, 0.5); border: 1px solid var(--card-border); border-radius: 20px; padding: 12px 35px; box-shadow: 0 8px 25px rgba(35, 58, 37, 0.02); display: inline-block; text-align: center; backdrop-filter: blur(10px);">
-<strong style="color: var(--text-primary); font-size: 11.5pt; font-family: var(--font-accent); display: block; margin-bottom: 2px;">Nama Lengkap Anda, M.Sc.</strong>
-<span style="color: var(--text-secondary); font-size: 9.5pt; display: block; opacity: 0.9;">Departemen Ekologi & Konservasi Hayati • Universitas Indonesia</span>
-<em style="color: var(--accent-green); font-size: 8.5pt; font-style: normal; font-weight: 600; display: block; margin-top: 2px;">Email: alamat.emailmu@domain.com</em>
+
 </div>
 </div>
 </div>
@@ -37,328 +32,284 @@ SLIDE 1: COVER SLIDE / HALAMAN JUDUL
 
 <!-- 
 ================================================================
-SLIDE 2: AGENDA / TABLE OF CONTENTS (Daftar Topik)
+SLIDE 2: AGENDA / TABLE OF CONTENTS (Daftar Pembahasan)
 ================================================================
 -->
 <div class="slide">
 <div class="slide-header"><span>Daftar Isi</span><span>Slide 02</span></div>
 
-<h2 class="title">📋 Agenda Pembahasan</h2>
+<h2 class="title">Struktur Pembahasan</h2>
 
-Berikut adalah alur pembahasan materi yang akan kita pelajari hari ini:
 
 <div class="card-container">
-  <div class="card">
-    <h4>01. Fondasi Ekologi</h4>
-    <p>Pengenalan ekosistem hutan dan interaksi spesies endemik.</p>
-  </div>
-  <div class="card">
-    <h4>02. Masalah Iklim</h4>
-    <p>Analisis kerusakan lingkungan akibat cara-cara konvensional lama.</p>
-  </div>
-  <div class="card">
-    <h4>03. Solusi & Teknologi</h4>
-    <p>Pilar konservasi hijau berbasis pemantauan digital IoT.</p>
-  </div>
-  <div class="card">
-    <h4>04. Analisis & Tahapan</h4>
-    <p>Perbandingan reboisasi dan langkah implementasi taktis lapangan.</p>
-  </div>
+<div class="card">
+<h4>01. Bagian Awal</h4>
+<p><strong>Abstrak & Bab 1 (Pendahuluan)</strong>: Analisis konteks adopsi AI, perumusan Research Question (RQ), serta tinjauan kritis format pembuka.</p>
+</div>
+<div class="card">
+<h4>02. Teori & Metode</h4>
+<p><strong>Bab 2 & Bab 3 (Teori & Metodologi)</strong>: Konseptualisasi AI sebagai rekan kerja, prinsip grounded theory, serta tinjauan kritis bias data Eropa-sentris.</p>
+</div>
+<div class="card">
+<h4>03. Temuan & Analisis</h4>
+<p><strong>Bab 4 (Hasil/Results)</strong>: Pemetaan peluang produktivitas pengembang vs risiko halusinasi, overhead waktu, serta evaluasi klaim subyektif.</p>
+</div>
+<div class="card">
+<h4>04. Sintesis & Konklusi</h4>
+<p><strong>Bab 5 & Bab 6 (Diskusi & Kesimpulan)</strong>: Struktur Kerangka Kerja Konseptual, implikasi psikososial, kritik rekomendasi, dan arah riset lanjutan.</p>
+</div>
 </div>
 
-<div class="slide-footer"><span>Slide Template Blueprint</span><span>Hal. 2</span></div>
 </div>
-
-<!-- 
-================================================================
-SLIDE 3: SECTION DIVIDER / TRANSITION (Bab Baru)
-================================================================
--->
-<div class="slide accent">
-  <p style="text-transform: uppercase; font-family: var(--font-accent); letter-spacing: 0.2em; font-size: 10pt; opacity: 0.7; margin-bottom: 10px;">Bagian Pertama</p>
-  <h1>🍃 "Pergilah jauh ke dalam alam, dan kemudian Anda akan memahami segalanya dengan lebih baik."</h1>
-  <p style="margin-top: 10px;">— Albert Einstein</p>
 </div>
 
 <!-- 
 ================================================================
-SLIDE 4: STANDARD BULLET POINTS (Penyajian Informasi)
+SLIDE 3: ABSTRAK (Ringkasan & Kritik)
 ================================================================
 -->
 <div class="slide">
-<div class="slide-header"><span>Topik Utama</span><span>Slide 04</span></div>
+<div class="slide-header"><span>01. Abstrak Penelitian</span><span>Slide 03</span></div>
 
-<h2 class="title">💡 Mengapa Slide MD + HTML?</h2>
-
-Menyusun presentasi kini jauh lebih efisien menggunakan teks Markdown terstruktur dengan visualisasi HTML5 modern:
-
-*   **100% Portabel**: Presentasi disimpan sebagai file teks biasa `.md` yang bisa dibuka dan diedit di mana saja.
-*   **Bebas Tool Rumit**: Cukup buka VS Code Markdown Preview (`Ctrl + Shift + V`). Tidak perlu menginstal PowerPoint atau Keynote.
-*   **Aksen Responsif**: CSS otomatis menangani penempatan teks, warna cerah, dan keselarasan layar.
-*   **Fokus Konten**: Menghilangkan hambatan proses desain layout manual, biarkan tulisan Anda memimpin.
-
-<div class="slide-footer"><span>Slide Template Blueprint</span><span>Hal. 4</span></div>
-</div>
-
-<!-- 
-================================================================
-SLIDE 5: SPLIT COLUMN LAYOUT (Komparasi Masalah vs Solusi)
-================================================================
--->
-<div class="slide">
-<div class="slide-header"><span>Struktur Layout</span><span>Slide 05</span></div>
-
-<h2 class="title">📊 Penataan Kolom Berdampingan</h2>
+<h2 class="title">Abstrak: Rangkuman & Tinjauan Kritis</h2>
 
 <div class="columns">
 <div>
-
-### ⚠️ Tantangan Cara Lama
-* **Proses Lambat**: Menghabiskan waktu merapikan kotak teks secara manual di PowerPoint.
-* **Ukuran Bengkak**: File `.pptx` membengkak karena aset visual terpendam di dalamnya.
-* **Susah Git**: Sulit digabungkan dengan Git untuk kolaborasi tim developer.
-
+<h3>Poin Utama Abstrak</h3>
+<ul>
+<li><strong>Context:</strong> Potensi besar GenAI dalam mentransformasi aspek sosio-teknis rekayasa perangkat lunak.</li>
+<li><strong>Objective:</strong> Investigasi metode integrasi GenAI yang aman pada alur kerja organisasi dan pengembang.</li>
+<li><strong>Method:</strong> Studi kualitatif melalui wawancara dengan 18 pakar RPL menggunakan analisis Grounded Theory.</li>
+<li><strong>Findings:</strong> Perumusan Kerangka Kerja Konseptual untuk memetakan peluang produktivitas dan hambatan adopsi.</li>
+</ul>
 </div>
 <div>
-
-### 🌿 Solusi EduGreen
-* **Pemisahan Kolom**: Cukup pisahkan dengan kolom menggunakan tag HTML `<div>` sederhana.
-* **Ukuran Ringan**: Ukuran file sangat kecil (beberapa Kilobyte saja).
-* **Pelacakan Git**: Versi perubahan tercatat rapi, memudahkan kolaborasi multi-author.
-
+<h3>Evaluasi Kritis Abstrak</h3>
+<ul>
+<li><strong><code>[+]</code> Sistematika Terstruktur:</strong> Pemisahan bagian abstrak menggunakan label eksplisit memudahkan pemahaman pembaca.</li>
+<li><strong><code>[+]</code> Metodologi Transparan:</strong> Detail pendekatan kualitatif dan penggunaan teori dasar dinyatakan secara tegas.</li>
+<li><strong><code>[-]</code> Deskripsi Hasil Kurang Spesifik:</strong> Peluang dan hambatan utama tidak dijabarkan secara terperinci.</li>
+<li><strong><code>[-]</code> Kerangka Kerja Kurang Terjelaskan:</strong> Bentuk akhir kerangka kerja konseptual yang ditawarkan tidak diilustrasikan.</li>
+</ul>
 </div>
 </div>
 
-<div class="slide-footer"><span>Slide Template Blueprint</span><span>Hal. 5</span></div>
+</div>
 </div>
 
 <!-- 
 ================================================================
-SLIDE 6: MULTI-CARD GRID (Pilar Fitur Utama / Struktur Tiga Pilar)
+SLIDE 4: BAB 1: INTRODUCTION (Ringkasan & Kritik)
 ================================================================
 -->
 <div class="slide">
-<div class="slide-header"><span>Strategi Utama</span><span>Slide 06</span></div>
+<div class="slide-header"><span>02. Bab 1: Pendahuluan</span><span>Slide 04</span></div>
 
-<h2 class="title">🌿 Tiga Pilar Konservasi Hijau</h2>
-
-Model pilar taktis untuk membangun masa depan ekosistem yang seimbang dan berkelanjutan:
-
-<div class="three-cols-grid">
-  <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
-    <div>
-      <h4>🌱 1. Edukasi</h4>
-      <p>Menyebarluaskan literasi ekologi kepada generasi muda secara digital.</p>
-    </div>
-    <a href="#" style="font-size: 8.5pt; margin-top: 8px; border: none; font-weight: 700; color: var(--accent-green) !important; display: inline-block;">Modul Kelas ➜</a>
-  </div>
-  <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
-    <div>
-      <h4>🌳 2. Restorasi</h4>
-      <p>Penanaman pohon kembali pada wilayah hutan gundul & kritis.</p>
-    </div>
-    <a href="#" style="font-size: 8.5pt; margin-top: 8px; border: none; font-weight: 700; color: var(--accent-green) !important; display: inline-block;">Peta Reboisasi ➜</a>
-  </div>
-  <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
-    <div>
-      <h4>🌍 3. Sinergi</h4>
-      <p>Kolaborasi dengan komunitas lokal dan regulasi kebijakan hijau.</p>
-    </div>
-    <a href="#" style="font-size: 8.5pt; margin-top: 8px; border: none; font-weight: 700; color: var(--accent-green) !important; display: inline-block;">Program Mitra ➜</a>
-  </div>
-</div>
-
-<div class="slide-footer"><span>Slide Template Blueprint</span><span>Hal. 6</span></div>
-</div>
-
-<!-- 
-================================================================
-SLIDE 7: KEY STATISTICS / ANGKA BESAR (Dampak Metrik Visual)
-================================================================
--->
-<div class="slide">
-<div class="slide-header"><span>Laporan Data</span><span>Slide 07</span></div>
-
-<h2 class="title">📈 Metrik & Dampak Ekologis</h2>
-
-Pencapaian riil kampanye pelestarian alam EduGreen selama periode berjalan:
-
-<div class="stats-container">
-  <div class="stat-card">
-    <div class="stat-number">98%</div>
-    <div class="stat-label">Tingkat Kelangsungan</div>
-    <div class="stat-desc">Bibit pohon tumbuh optimal berkat pemantauan IoT berkala.</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-number">15K+</div>
-    <div class="stat-label">Pohon Tertanam</div>
-    <div class="stat-desc">Tersebar di 12 wilayah konservasi kritis nasional.</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-number">2.4x</div>
-    <div class="stat-label">Kenaikan Keterlibatan</div>
-    <div class="stat-desc">Partisipasi relawan aktif naik signifikan dibanding tahun lalu.</div>
-  </div>
-</div>
-
-<div style="font-size: 8.5pt; opacity: 0.7; text-align: center; margin-top: 15px; font-family: var(--font-accent);">
-  📊 Dataset real-time dan log sensor wilayah dapat diakses terbuka di: <a href="#">edugreen.org/dashboard</a>
-</div>
-
-<div class="slide-footer"><span>Slide Template Blueprint</span><span>Hal. 7</span></div>
-</div>
-
-<!-- 
-================================================================
-SLIDE 8: SPLIT IMAGE/GRAPHIC & TEXT SHOWCASE
-================================================================
--->
-<div class="slide">
-<div class="slide-header"><span>Elemen Visual</span><span>Slide 08</span></div>
-
-<h2 class="title">🎨 Visualisasi Aset & Ilustrasi</h2>
+<h2 class="title">Bab 1 (Introduction): Poin Utama & Kritik</h2>
 
 <div class="columns">
 <div>
-  
-  ### Representasi Grafis
-  * **Desain Minimalis**: Menggunakan sudut bulat modern (`32px`) dan warna terkurasi.
-  * **Ikonografi Terarah**: Simbolisme dedaunan menandakan komitmen keanekaragaman hayati.
-  * **Rotasi Dinamis**: Efek `transform` memberikan dimensi visual yang dinamis.
-  
+<h3>Poin Utama Pendahuluan</h3>
+<ul>
+<li><strong>Latar Belakang:</strong> Penerapan GenAI secara sosio-teknis melalui pemrosesan bahasa alami (natural language prompting).</li>
+<li><strong>Pertanyaan Penelitian (RQ):</strong> Menyelidiki pengaruh integrasi GenAI terhadap praktik RPL serta tantangan yang menyertainya.</li>
+<li><strong>Kontribusi Riset:</strong> Menyediakan panduan praktis dan kerangka konseptual untuk proses transisi industri.</li>
+</ul>
 </div>
-<div style="display: flex; align-items: center; justify-content: center;">
-  
-  <!-- Aset Ornamen Grafis Representatif Tilted Card -->
-  <div style="background: #d1e4bd; border: 1px solid rgba(255,255,255,0.4); border-radius: 24px; padding: 20px; width: 180px; height: 120px; transform: rotate(-3deg); box-shadow: 0 10px 25px rgba(35,58,37,0.08); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
-    <svg viewBox="0 0 24 24" style="width: 45px; height: 45px; fill: #4a752c; margin-bottom: 6px;">
-      <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C8.38,19.9 10.21,19.66 12,18.88C18,16.2 21,10 21,10C21,10 15,10 12,12.75C9.75,14.81 8.8,17.27 8.8,17.27C8.8,17.27 10.5,14.3 14.5,12.5C18.5,10.7 20,8 20,8C20,8 19,8 17,8Z" />
-    </svg>
-    <strong style="font-size: 10pt; color: #233a25; font-family: var(--font-accent);">ECOSYSTEM</strong>
-  </div>
-  
+<div>
+<h3>Evaluasi Kritis Bab 1</h3>
+<ul>
+<li><strong><code>[+]</code> Roadmap Terstruktur:</strong> Rencana pembahasan bab berikutnya dipaparkan secara jelas di akhir bab pembuka.</li>
+<li><strong><code>[-]</code> Latar Belakang Umum:</strong> Penjelasan pembuka terlalu klise (membahas otomatisasi rumah dan kendaraan otonom).</li>
+<li><strong><code>[-]</code> Research Gap Kurang Fokus:</strong> Landasan kelemahan metode kuantitatif terdahulu tidak ditekankan pada bab ini.</li>
+<li><strong><code>[-]</code> RQ Terlalu Luas:</strong> Pertanyaan penelitian kurang terarah pada fenomena interaksi spesifik.</li>
+</ul>
 </div>
 </div>
 
-<div class="slide-footer"><span>Slide Template Blueprint</span><span>Hal. 8</span></div>
+</div>
 </div>
 
 <!-- 
 ================================================================
-SLIDE 9: TECHNICAL & CODE EMBED
+SLIDE 5: BAB 2: THEORETICAL BACKGROUND (Ringkasan & Kritik)
 ================================================================
 -->
 <div class="slide">
-<div class="slide-header"><span>Presentasi Teknis</span><span>Slide 09</span></div>
+<div class="slide-header"><span>03. Bab 2: Landasan Teori</span><span>Slide 05</span></div>
 
-<h2 class="title">💻 Integrasi Cuplikan Kode</h2>
+<h2 class="title">Bab 2 (Theoretical Background): Teori & Kritik</h2>
 
-Sangat bersahabat untuk menyajikan parameter teknis atau kode pemrograman sistem pemantau kelembapan tanah:
-
-```python
-# Algoritma pembacaan sensor kelembapan tanah
-def read_soil_moisture(pin):
-    raw_value = analog_read(pin)
-    moisture_percentage = map(raw_value, 1023, 0, 0, 100)
-    if moisture_percentage < 30:
-        trigger_irrigation_solenoid(state=True)
-    return moisture_percentage
-```
-
-<div style="font-size: 8.5pt; opacity: 0.7; margin-top: 6px; font-family: var(--font-accent);">
-  💾 Repositori Kode Sumber Sensor: <a href="#">github.com/edugreen/soil-monitoring-core</a>
+<div class="columns">
+<div>
+<h3>Poin Utama Landasan Teori</h3>
+<ul>
+<li><strong>AI Rekan Kolaborasi:</strong> Pergeseran peran teknologi dari alat pencari pasif menjadi mitra interaksi dua arah.</li>
+<li><strong>Analisis Komprehensif:</strong> Menyeimbangkan potensi efisiensi dengan aspek risiko bias, keamanan, dan kepatuhan hukum.</li>
+<li><strong>Gap Metodologis:</strong> Mengidentifikasi kelemahan studi kuantitatif terdahulu (Russo) dalam memotret pengalaman nyata praktisi.</li>
+</ul>
+</div>
+<div>
+<h3>Evaluasi Kritis Bab 2</h3>
+<ul>
+<li><strong><code>[+]</code> Justifikasi Kuat:</strong> Penjelasan batasan studi kuantitatif menjadi dasar teoretis yang valid bagi riset kualitatif ini.</li>
+<li><strong><code>[-]</code> Teori Kurang Relevan:</strong> Pembahasan arsitektur teknis Deep Generative Models (DGMs) terlalu mendalam dan kurang relevan dengan fokus sosio-teknis.</li>
+<li><strong><code>[-]</code> Batasan Alat:</strong> Tidak membedah perbedaan interaksi psikologis antara alat berbasis percakapan (chat-based) dengan alat terintegrasi editor (IDE-integrated).</li>
+</ul>
+</div>
 </div>
 
-<div class="slide-footer"><span>Slide Template Blueprint</span><span>Hal. 9</span></div>
+</div>
 </div>
 
 <!-- 
 ================================================================
-SLIDE 10: COMPARISON TABLE / MATRIX DATA
+SLIDE 6: BAB 3: METHODOLOGY (Ringkasan & Kritik)
 ================================================================
 -->
 <div class="slide">
-<div class="slide-header"><span>Analisis Data</span><span>Slide 10</span></div>
+<div class="slide-header"><span>04. Bab 3: Metodologi</span><span>Slide 06</span></div>
 
-<h2 class="title">📊 Matriks Metode & Perbandingan</h2>
+<h2 class="title">Bab 3: Metodologi & Tinjauan Bias</h2>
 
-Perbandingan beberapa pendekatan dalam penanaman hutan kembali secara presisi:
-
-| Metode Reboisasi | Efisiensi Biaya | Tingkat Keberhasilan | Durasi Dampak |
-| :--- | :---: | :---: | :---: |
-| Konvensional Manual | Rendah | 65.4% | Lambat (5-7 tahun) |
-| Penyebaran Benih Udara | **Tinggi** | 42.1% | Sedang (3-5 tahun) |
-| **Sistem Terpadu EduGreen** | **Sangat Tinggi** | **96.8%** | **Sangat Cepat (1-2 tahun)** |
-
-$$\text{Indeks Keberhasilan} = \frac{\sum(\text{Bibit Tumbuh})}{\text{Total Tanam}} \times 100\%$$
-
-<div style="font-size: 8.5pt; opacity: 0.7; margin-top: 8px; font-family: var(--font-accent); text-align: center;">
-  📚 Formula & Metode Reboisasi Terintegrasi dirujuk dari: <em>"Green Restorations" (IEEE Ecology Journal, 2025)</em>
+<div class="columns">
+<div>
+<h3>Poin Utama Metodologi</h3>
+<ul>
+<li><strong>Karakteristik Sampel:</strong> Wawancara semi-terstruktur dengan 18 pakar IT dari 17 perusahaan berbeda di Eropa.</li>
+<li><strong>Grounded Theory:</strong> Pendekatan eksploratif induktif guna melahirkan kerangka konseptual langsung dari data lapangan.</li>
+<li><strong>Metode Gioia:</strong> Penerapan pengkodean tiga tahap terstruktur dibantu perangkat lunak MAXQDA untuk menjaga validitas data.</li>
+</ul>
+</div>
+<div>
+<h3>Evaluasi Kritis Metodologi</h3>
+<ul>
+<li><strong><code>[+]</code> Diversitas Industri:</strong> Cakupan industri narasumber yang luas meningkatkan kredibilitas generalisasi temuan.</li>
+<li><strong><code>[-]</code> Bias Geografis:</strong> Sampel eksklusif Eropa memicu bias kekhawatiran regulasi privasi data yang ketat (GDPR).</li>
+<li><strong><code>[-]</code> Bias Profesi:</strong> Didominasi oleh peran pembuat kode (developer), kurang mewakili peran QA dan desainer UI/UX secara seimbang.</li>
+<li><strong><code>[-]</code> Risiko Translasi:</strong> Proses penerjemahan wawancara dari bahasa Jerman ke bahasa Inggris berisiko mendistorsi nuansa makna asli.</li>
+</ul>
+</div>
 </div>
 
-<div class="slide-footer"><span>Slide Template Blueprint</span><span>Hal. 10</span></div>
+</div>
 </div>
 
 <!-- 
 ================================================================
-SLIDE 11: TIMELINE / CHRONOLOGICAL PROCESS (Alur Langkah-Langkah)
+SLIDE 7: BAB 4: RESULTS (Ringkasan & Kritik)
 ================================================================
 -->
 <div class="slide">
-<div class="slide-header"><span>Tahapan Program</span><span>Slide 11</span></div>
+<div class="slide-header"><span>05. Bab 4: Temuan Penelitian</span><span>Slide 07</span></div>
 
-<h2 class="title">⏳ Alur Implementasi Program</h2>
+<h2 class="title">Bab 4: Hasil Temuan (Peluang vs Hambatan)</h2>
 
-Fase kronologis penyebaran program restorasi dari tahap riset hingga pemeliharaan mandiri:
-
-<div class="timeline-container">
-  <div class="step-card">
-    <div class="step-badge">1</div>
-    <h4>Fase Riset</h4>
-    <p>Pemetaan kondisi tanah dan seleksi spesies pohon endemik lokal.</p>
-  </div>
-  <div class="step-card">
-    <div class="step-badge">2</div>
-    <h4>Fase Tanam</h4>
-    <p>Pemberdayaan masyarakat untuk menanam bibit secara massal.</p>
-  </div>
-  <div class="step-card">
-    <div class="step-badge">3</div>
-    <h4>Fase Mandiri</h4>
-    <p>Pemantauan IoT diserahkan penuh kepada kader tani lingkungan.</p>
-  </div>
+<div class="columns">
+<div>
+<h3>Poin Utama Hasil Temuan</h3>
+<ul>
+<li><strong>Peluang Produktivitas:</strong> Efisiensi pengerjaan tugas rutin, akselerasi prototipe, deteksi bug secara dini, dan media bimbingan pengembang junior.</li>
+<li><strong>Hambatan Adopsi:</strong> Risiko halusinasi data AI, penurunan daya berpikir kritis pengembang, overhead waktu koreksi kode, dan keterbatasan integrasi IDE.</li>
+</ul>
+</div>
+<div>
+<h3>Evaluasi Kritis Hasil Temuan</h3>
+<ul>
+<li><strong><code>[+]</code> Bukti Valid:</strong> Penggunaan kutipan langsung (quotes) narasumber memperkuat keandalan temuan lapangan.</li>
+<li><strong><code>[+]</code> Penyajian Realistis:</strong> Jujur menjabarkan beban overhead waktu dan sisi negatif efisiensi AI.</li>
+<li><strong><code>[-]</code> Data Subyektif:</strong> Klaim efisiensi dan peningkatan kualitas murni berdasarkan persepsi opini, tanpa pembuktian metrik kuantitatif.</li>
+<li><strong><code>[-]</code> Kategori Tumpang Tindih:</strong> Terjadi redundansi analisis antara klasifikasi analisis kode dengan identifikasi kesalahan kode.</li>
+</ul>
+</div>
 </div>
 
-<div class="slide-footer"><span>Slide Template Blueprint</span><span>Hal. 11</span></div>
+</div>
 </div>
 
 <!-- 
 ================================================================
-SLIDE 12: CLOSING SLIDE / TERIMA KASIH
+SLIDE 8: BAB 5: DISCUSSION (Ringkasan & Kritik)
+================================================================
+-->
+<div class="slide">
+<div class="slide-header"><span>06. Bab 5: Diskusi</span><span>Slide 08</span></div>
+
+<h2 class="title">Bab 5: Kerangka Kerja & Dampak Psikososial</h2>
+
+<div class="columns">
+<div>
+<h3>Poin Utama Diskusi</h3>
+<ul>
+<li><strong>Sintesis Konseptual:</strong> Kerangka kerja visual yang memetakan hubungan kausal antara kemampuan AI, produktivitas, dan hambatan adopsi.</li>
+<li><strong>Perspektif Psikososial:</strong> Pembahasan mendalam terkait risiko ketergantungan kognitif pengembang dan kekhawatiran displacement pekerjaan.</li>
+<li><strong>Refleksi Limitasi:</strong> Sikap transparan peneliti dalam menyadari keterbatasan desain kualitatif lintas-sektoral mereka.</li>
+</ul>
+</div>
+<div>
+<h3>Evaluasi Kritis Bab 5</h3>
+<ul>
+<li><strong><code>[+]</code> Diagram Komprehensif:</strong> Visualisasi diagram alur kerangka konseptual disajikan secara solid dan mudah dipahami.</li>
+<li><strong><code>[-]</code> Rekomendasi Generik:</strong> Implikasi praktis bagi industri tidak menyertakan SOP operasional konkret untuk privasi atau mitigasi halusinasi.</li>
+<li><strong><code>[-]</code> Konten Repetitif:</strong> Pembahasan bagian diskusi terlalu banyak mengulang rangkuman temuan dari Bab 4 secara monoton.</li>
+<li><strong><code>[-]</code> Inkonsistensi Topik:</strong> Bahasan job displacement muncul secara mendadak tanpa memiliki dasar kategori agregat pada bab sebelumnya.</li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- 
+================================================================
+SLIDE 9: BAB 6: CONCLUSION (Ringkasan & Rekomendasi)
+================================================================
+-->
+<div class="slide">
+<div class="slide-header"><span>07. Bab 6: Kesimpulan</span><span>Slide 09</span></div>
+
+<h2 class="title">Bab 6: Konklusi Paper & Arah ke Depan</h2>
+
+<div class="columns">
+<div>
+<h3>Poin Utama Kesimpulan</h3>
+<ul>
+<li><strong>Rangkuman Runtut:</strong> Penutupan yang ringkas mengenai tujuan studi, metode wawancara 18 pakar, dan kontribusi kerangka konseptual.</li>
+<li><strong>Teknologi Pendukung:</strong> Menegaskan peran GenAI sebagai asisten kolaboratif untuk mencapai efisiensi, bukan pengganti total tenaga kerja manusia.</li>
+</ul>
+</div>
+<div>
+<h3>Rekomendasi Langkah Lanjutan</h3>
+<ul>
+<li><strong>Validasi Kuantitatif:</strong> Perlunya uji eksperimental berskala besar untuk membuktikan peningkatan produktivitas secara empiris dan matematis.</li>
+<li><strong>Tata Kelola Regulasi:</strong> Kebutuhan organisasi untuk menyusun SOP privasi data dan mitigasi keandalan keluaran AI secara internal.</li>
+<li><strong>Human-in-the-Loop:</strong> Kewajiban menjaga kontrol penuh manusia sebagai verifikator akhir seluruh keluaran kode dari sistem AI.</li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- 
+================================================================
+SLIDE 10: CLOSING SLIDE / TERIMA KASIH (Premium Widescreen)
 ================================================================
 -->
 <div class="slide cover">
-  <!-- Top Navigation bar -->
-  <div class="header-nav">
-    <div class="logo">
-      <svg class="logo-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 22V12" />
-        <path d="M12 12C12 12 7.5 9 7.5 5S12 2 12 2S12 2 12 5s4.5 4 4.5 7" />
-        <path d="M12 15C12 15 17 14 19 11S20 7 20 7S20 7 17 8s-5 4-5 7" />
-      </svg>
-      <span>EduGreen</span>
-    </div>
-  </div>
+<!-- Top Navigation bar -->
+<div class="header-nav">
+<div class="logo">
+<span>Tren Perangkat Lunak</span>
+</div>
+</div>
 
-  <!-- Hero Content and Showcase -->
-  <div class="hero-container" style="grid-template-columns: 1fr; text-align: center;">
-    <div class="hero-left" style="align-items: center; text-align: center;">
-      <h1 class="hero-title">Terima Kasih! <span class="highlight">🙌</span></h1>
-      <p class="hero-desc" style="max-width: 80%; margin-bottom: 22px;">Mari bersama menjaga kelestarian bumi dan mengembangkan pengetahuan tanpa batas.</p>
-      <div class="btn-group">
-        <a href="#" class="btn btn-primary">📖 Unduh Buku Panduan</a>
-        <a href="file:///d:/Project/Paper%20Template/IEEE_Template_Blueprint.md" class="btn btn-secondary">💬 Ajukan Kolaborasi</a>
-      </div>
-    </div>
-  </div>
+<!-- Hero Content and Showcase -->
+<div class="hero-container" style="grid-template-columns: 1fr; text-align: center;">
+<div class="hero-left" style="align-items: center; text-align: center;">
+<h1 class="hero-title">Terima Kasih</h1>
+
+</div>
+</div>
+</div>
 </div>

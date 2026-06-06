@@ -261,20 +261,45 @@
 
             <!-- Tab Content 2: Upload -->
             <div id="tab-content-upload" class="dashboard-tab-content">
-                <div class="custom-upload-area" id="drop-zone">
-                    <input type="file" id="custom-md-file" accept=".md,.markdown,.txt" style="display: none;"
-                        onchange="handleFileUpload(event)">
-                    <div class="upload-icon-wrap">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="17 8 12 3 7 8"></polyline>
-                            <line x1="12" y1="3" x2="12" y2="15"></line>
-                        </svg>
+                <div class="dual-upload-container">
+                    <!-- MD Upload Slot -->
+                    <div class="upload-slot md-slot" id="drop-zone-md" onclick="document.getElementById('custom-md-file').click()">
+                        <input type="file" id="custom-md-file" accept=".md,.markdown,.txt" style="display: none;"
+                            onchange="handleMdUpload(event)">
+                        <div class="upload-icon-wrap">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <span class="upload-primary-text">Berkas Markdown (.md)</span>
+                        <span class="upload-secondary-text">Pilih atau seret & letakkan di sini (Wajib)</span>
+                        <span class="upload-file-display" id="md-file-name" style="display: none;"></span>
                     </div>
-                    <span class="upload-primary-text">Pilih berkas Markdown Anda dari komputer</span>
-                    <span class="upload-secondary-text">atau seret & letakkan berkas (.md) di area ini</span>
-                    <span class="upload-file-display" id="upload-file-name" style="display: none;"></span>
+
+                    <!-- CSS Upload Slot -->
+                    <div class="upload-slot css-slot" id="drop-zone-css" onclick="document.getElementById('custom-css-file').click()">
+                        <input type="file" id="custom-css-file" accept=".css" style="display: none;"
+                            onchange="handleCssUpload(event)">
+                        <div class="upload-icon-wrap">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19C5.03362 19.175 5.0934 19.4344 5.01192 19.6788L4.34789 21.6709C4.24945 21.9662 4.53381 22.2505 4.8291 22.1521L6.82119 21.4881C7.06558 21.4066 7.32496 21.4664 7.5 21.6414C9.30384 23.4097 11.7745 24.5 12.5 24.5" />
+                                <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" />
+                            </svg>
+                        </div>
+                        <span class="upload-primary-text">Gaya CSS Kustom (.css)</span>
+                        <span class="upload-secondary-text">Pilih atau seret & letakkan di sini (Opsional)</span>
+                        <span class="upload-file-display css-display" id="css-file-name" style="display: none;"></span>
+                    </div>
+                </div>
+                <div class="upload-action-bar" style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 12px; width: 100%;">
+                    <button id="btn-clear-upload" class="btn-sec" onclick="event.stopPropagation(); clearUploadFiles()" style="display: none; flex: none; width: auto; padding: 10px 24px;">Bersihkan</button>
+                    <button id="btn-submit-upload" class="btn-submit-custom" onclick="event.stopPropagation(); submitUploadedFiles()">Proses Berkas</button>
                 </div>
             </div>
 
@@ -283,6 +308,23 @@
                 <div class="custom-paste-form">
                     <textarea id="custom-md-paste"
                         placeholder="# Judul Paper Anda&#10;&#10;## Abstrak&#10;Tuliskan naskah dalam format Markdown Anda di sini. Anda juga bisa menulis persamaan matematika KaTeX seperti $E = mc^2$ atau $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$.&#10;&#10;## I. Pendahuluan&#10;Isi pendahuluan Anda di sini..."></textarea>
+                    
+                    <!-- Paste CSS Upload Row -->
+                    <div class="paste-css-upload-row">
+                        <label class="paste-css-label" onclick="document.getElementById('paste-css-file').click()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            Gaya CSS Kustom (Opsional):
+                        </label>
+                        <input type="file" id="paste-css-file" accept=".css" style="display: none;" onchange="handlePasteCssUpload(event)">
+                        <button class="btn-sec" onclick="event.stopPropagation(); document.getElementById('paste-css-file').click()" style="flex: none; padding: 6px 14px; margin-left: 10px; width: auto;">Pilih Berkas CSS</button>
+                        <span id="paste-css-file-name" class="upload-file-display css-display" style="display: none; margin: 0 0 0 10px; padding: 4px 10px; font-size: 0.75rem;"></span>
+                        <button id="btn-clear-paste-css" class="btn-sec" onclick="event.stopPropagation(); clearPasteCss()" style="display: none; margin-left: 10px; padding: 4px 10px; font-size: 0.75rem; color: #c2410c; border-color: rgba(194, 65, 12, 0.2); flex: none; width: auto;">Hapus</button>
+                    </div>
+
                     <button onclick="loadPasteMarkdown()">Render Preview</button>
                 </div>
             </div>
@@ -330,13 +372,23 @@
             <div class="nav-tabs" id="viewer-nav-tabs">
                 <div class="nav-tab-item ieee-tab" id="tab-ieee" onclick="switchPaper('ieee')">IEEE</div>
                 <div class="nav-tab-item acm-tab" id="tab-acm" onclick="switchPaper('acm')">ACM</div>
-                <div class="nav-tab-item elsevier-tab" id="tab-elsevier" onclick="switchPaper('elsevier')">Elsevier
-                </div>
+                <div class="nav-tab-item elsevier-tab" id="tab-elsevier" onclick="switchPaper('elsevier')">Elsevier</div>
                 <div class="nav-tab-item mdpi-tab" id="tab-mdpi" onclick="switchPaper('mdpi')">MDPI</div>
                 <div class="nav-tab-item slides-tab" id="tab-slides" onclick="switchPaper('slides')">Slides</div>
+                <div class="nav-tab-item custom-css-tab" id="tab-custom-css" onclick="switchPaper('custom-css')" style="display: none;">CSS Kustom</div>
             </div>
 
             <div class="nav-right">
+                <button class="btn-action btn-upload-css" onclick="triggerViewerCssUpload()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Unggah CSS
+                </button>
+                <input type="file" id="viewer-css-file" accept=".css" style="display: none;" onchange="handleViewerCssUpload(event)">
                 <button class="btn-action btn-copy" onclick="copyCurrentMarkdown()">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -445,6 +497,12 @@
         let currentActivePaper = 'ieee';
         let cachedMarkdown = {};
 
+        // State variabel untuk menampung berkas unggahan secara lokal sebelum diproses
+        let selectedMdFile = null;
+        let selectedCssFile = null;
+        let pastedCssText = null;
+        let pastedCssName = null;
+
         // Mouse Spotlight Effect on Cards
         document.querySelectorAll('.template-card').forEach(card => {
             card.addEventListener('mousemove', e => {
@@ -463,15 +521,29 @@
             const customUrl = urlParams.get('url');
             const isLocal = urlParams.get('source') === 'local';
 
-            if (customUrl || isLocal || (paper && fileMapping[paper])) {
+            if (customUrl || isLocal || (paper && (fileMapping[paper] || paper === 'custom-css'))) {
                 // Sembunyikan Dashboard, Tampilkan Viewer
                 document.getElementById('dashboard-view').style.display = 'none';
                 document.getElementById('viewer-view').style.display = 'block';
                 document.body.className = 'viewer-active';
 
+                // Cek ketersediaan CSS kustom di sessionStorage
+                const hasCustomCss = !!sessionStorage.getItem('customCss');
+                const cssTab = document.getElementById('tab-custom-css');
+                if (cssTab) {
+                    cssTab.style.display = hasCustomCss ? 'block' : 'none';
+                    if (hasCustomCss) {
+                        const cssName = sessionStorage.getItem('customCssName') || 'CSS Kustom';
+                        cssTab.innerText = `CSS: ${cssName.substring(0, 12)}${cssName.length > 12 ? '...' : ''}`;
+                        cssTab.title = cssName;
+                    }
+                }
+
+                // Selalu tampilkan tab navigasi agar pengguna bisa membandingkan visual naskah
+                document.getElementById('viewer-nav-tabs').style.display = 'flex';
+
                 if (customUrl || isLocal) {
-                    // Sembunyikan pilihan template (IEEE, ACM, dll.) jika naskah berasal dari luar / kustom
-                    document.getElementById('viewer-nav-tabs').style.display = 'none';
+                    // Tampilkan judul kustom
                     document.getElementById('viewer-paper-title').style.display = 'flex';
                     if (isLocal) {
                         const localName = sessionStorage.getItem('customMarkdownName') || 'Naskah Kustom';
@@ -481,13 +553,18 @@
                         document.getElementById('paper-title-text').innerText = 'Memuat naskah kustom...';
                     }
                 } else {
-                    // Tampilkan pilihan template (IEEE, ACM, dll.) hanya untuk template bawaan local
-                    document.getElementById('viewer-nav-tabs').style.display = 'flex';
+                    // Sembunyikan judul kustom jika memuat template bawaan
                     document.getElementById('viewer-paper-title').style.display = 'none';
                 }
 
-                // Jika ada customUrl/isLocal tapi tidak ada paper style, default ke 'ieee'
-                const styleKey = paper && fileMapping[paper] ? paper : 'ieee';
+                // Tentukan styleKey yang aktif
+                let styleKey = paper;
+                if (styleKey === 'custom-css' && !hasCustomCss) {
+                    styleKey = 'ieee';
+                } else if (!styleKey || (!fileMapping[styleKey] && styleKey !== 'custom-css')) {
+                    styleKey = 'ieee';
+                }
+
                 await renderPaper(styleKey, customUrl);
             } else {
                 // Tampilkan Dashboard, Sembunyikan Viewer
@@ -516,8 +593,9 @@
             const urlParams = new URLSearchParams(window.location.search);
             const isLocal = urlParams.get('source') === 'local';
 
-            const fetchUrl = customUrl ? customUrl : fileMapping[key];
-            const folderPath = fileMapping[key].substring(0, fileMapping[key].lastIndexOf('/'));
+            const isCustomCss = key === 'custom-css';
+            const fetchUrl = customUrl ? customUrl : (isCustomCss ? '' : fileMapping[key]);
+            const folderPath = isCustomCss ? 'ieee_conference' : fileMapping[key].substring(0, fileMapping[key].lastIndexOf('/'));
 
             try {
                 // Fetch konten markdown
@@ -623,16 +701,25 @@
                 document.querySelectorAll(`[id^="dynamic-style-"]`).forEach(el => el.remove());
                 document.querySelectorAll(`[id^="dynamic-custom-style-"]`).forEach(el => el.remove());
 
-                // 1. Muat gaya dasar lokal sebagai fallback
-                const link = document.createElement('link');
-                link.id = styleId;
-                link.rel = 'stylesheet';
-                link.href = `./${folderPath}/style.css`;
-                container.appendChild(link);
+                if (isCustomCss) {
+                    // Muat gaya dari sessionStorage
+                    const customCssText = sessionStorage.getItem('customCss') || '';
+                    const styleEl = document.createElement('style');
+                    styleEl.id = styleId;
+                    styleEl.textContent = customCssText;
+                    document.head.appendChild(styleEl);
+                } else {
+                    // 1. Muat gaya dasar lokal sebagai fallback
+                    const link = document.createElement('link');
+                    link.id = styleId;
+                    link.rel = 'stylesheet';
+                    link.href = `./${folderPath}/style.css`;
+                    container.appendChild(link);
+                }
 
                 // 2. Jika memuat Custom URL, fetch seluruh stylesheet kustom dinamis yang terdeteksi
                 // langsung dari raw.githubusercontent.com menggunakan CORS, lalu injeksikan sebagai <style> block
-                if (customUrl && cssFilesToFetch.length > 0) {
+                if (customUrl && cssFilesToFetch.length > 0 && !isCustomCss) {
                     const lastSlashIndex = customUrl.lastIndexOf('/');
                     const baseUrl = lastSlashIndex !== -1 ? customUrl.substring(0, lastSlashIndex) : '';
 
@@ -722,84 +809,223 @@
             if (selectedContent) selectedContent.classList.add('active');
         }
 
-        // B. Fungsi unggah berkas
-        function handleFileUpload(event) {
-            const files = event.target.files;
-            if (files.length > 0) {
-                processFile(files[0]);
+        // B. Fungsi-fungsi dual unggah berkas
+        function handleMdUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const fileName = file.name;
+                const fileExtension = fileName.substring(fileName.lastIndexOf('.')).toLowerCase();
+                if (fileExtension !== '.md' && fileExtension !== '.markdown' && fileExtension !== '.txt') {
+                    showToast("Silakan unggah berkas Markdown dengan format .md, .markdown, atau .txt.");
+                    return;
+                }
+                selectedMdFile = file;
+                const display = document.getElementById('md-file-name');
+                display.innerText = file.name;
+                display.style.display = 'inline-block';
+                document.getElementById('btn-clear-upload').style.display = 'inline-block';
+                showToast("Berkas Markdown terpilih.");
             }
         }
 
-        function processFile(file) {
-            const fileName = file.name;
-            const fileExtension = fileName.substring(fileName.lastIndexOf('.')).toLowerCase();
-            if (fileExtension !== '.md' && fileExtension !== '.markdown' && fileExtension !== '.txt') {
-                showToast("Silakan unggah berkas dengan format .md atau .txt.");
+        function handleCssUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const fileName = file.name;
+                const fileExtension = fileName.substring(fileName.lastIndexOf('.')).toLowerCase();
+                if (fileExtension !== '.css') {
+                    showToast("Silakan unggah berkas style dengan format .css.");
+                    return;
+                }
+                selectedCssFile = file;
+                const display = document.getElementById('css-file-name');
+                display.innerText = file.name;
+                display.style.display = 'inline-block';
+                document.getElementById('btn-clear-upload').style.display = 'inline-block';
+                showToast("Berkas CSS terpilih.");
+            }
+        }
+
+        function clearUploadFiles() {
+            selectedMdFile = null;
+            selectedCssFile = null;
+            document.getElementById('custom-md-file').value = '';
+            document.getElementById('custom-css-file').value = '';
+
+            const displayMd = document.getElementById('md-file-name');
+            displayMd.style.display = 'none';
+            displayMd.innerText = '';
+
+            const displayCss = document.getElementById('css-file-name');
+            displayCss.style.display = 'none';
+            displayCss.innerText = '';
+
+            document.getElementById('btn-clear-upload').style.display = 'none';
+            showToast("Pilihan berkas dibersihkan.");
+        }
+
+        function submitUploadedFiles() {
+            if (!selectedMdFile) {
+                showToast("Silakan pilih berkas Markdown (.md) terlebih dahulu.");
                 return;
             }
 
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const text = e.target.result;
+            const readerMd = new FileReader();
+            readerMd.onload = function (eMd) {
+                const mdText = eMd.target.result;
+                sessionStorage.setItem('customMarkdown', mdText);
+                sessionStorage.setItem('customMarkdownName', selectedMdFile.name.replace(/\.[^/.]+$/, ""));
 
-                // Simpan di sessionStorage
-                sessionStorage.setItem('customMarkdown', text);
-                sessionStorage.setItem('customMarkdownName', fileName.replace(/\.[^/.]+$/, ""));
+                if (selectedCssFile) {
+                    const readerCss = new FileReader();
+                    readerCss.onload = function (eCss) {
+                        const cssText = eCss.target.result;
+                        sessionStorage.setItem('customCss', cssText);
+                        sessionStorage.setItem('customCssName', selectedCssFile.name);
 
-                // Arahkan ke preview
-                const url = new URL(window.location);
-                url.searchParams.delete('url');
-                url.searchParams.set('source', 'local');
-                url.searchParams.set('paper', 'ieee');
-                window.history.pushState({}, '', url);
-                route();
+                        // Arahkan ke preview menggunakan gaya kustom
+                        const url = new URL(window.location);
+                        url.searchParams.delete('url');
+                        url.searchParams.set('source', 'local');
+                        url.searchParams.set('paper', 'custom-css');
+                        window.history.pushState({}, '', url);
+                        route();
+                        showToast("Naskah & CSS berhasil dimuat!");
+                    };
+                    readerCss.onerror = function () {
+                        showToast("Gagal membaca berkas CSS.");
+                    };
+                    readerCss.readAsText(selectedCssFile);
+                } else {
+                    // Bersihkan CSS kustom yang lama jika tidak diunggah baru
+                    sessionStorage.removeItem('customCss');
+                    sessionStorage.removeItem('customCssName');
 
-                showToast("Berkas berhasil dimuat!");
+                    // Arahkan ke preview menggunakan IEEE secara default
+                    const url = new URL(window.location);
+                    url.searchParams.delete('url');
+                    url.searchParams.set('source', 'local');
+                    url.searchParams.set('paper', 'ieee');
+                    window.history.pushState({}, '', url);
+                    route();
+                    showToast("Naskah berhasil dimuat!");
+                }
             };
-            reader.onerror = function () {
-                showToast("Gagal membaca berkas.");
+            readerMd.onerror = function () {
+                showToast("Gagal membaca berkas naskah.");
             };
-            reader.readAsText(file);
+            readerMd.readAsText(selectedMdFile);
         }
 
         // C. Setup Drag and Drop
         function setupDragAndDrop() {
-            const dropZone = document.getElementById('drop-zone');
-            if (!dropZone) return;
+            const dropZoneMd = document.getElementById('drop-zone-md');
+            const dropZoneCss = document.getElementById('drop-zone-css');
+            if (!dropZoneMd || !dropZoneCss) return;
 
             // Mencegah behavior bawaan browser saat menyeret berkas
-            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-                dropZone.addEventListener(eventName, preventDefaults, false);
-                document.body.addEventListener(eventName, preventDefaults, false);
-            });
+            [dropZoneMd, dropZoneCss].forEach(zone => {
+                ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                    zone.addEventListener(eventName, preventDefaults, false);
+                    document.body.addEventListener(eventName, preventDefaults, false);
+                });
 
-            // Efek hover / dragover highlight
-            ['dragenter', 'dragover'].forEach(eventName => {
-                dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
-            });
+                // Efek hover / dragover highlight
+                ['dragenter', 'dragover'].forEach(eventName => {
+                    zone.addEventListener(eventName, () => zone.classList.add('dragover'), false);
+                });
 
-            ['dragleave', 'drop'].forEach(eventName => {
-                dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
+                ['dragleave', 'drop'].forEach(eventName => {
+                    zone.addEventListener(eventName, () => zone.classList.remove('dragover'), false);
+                });
             });
-
-            // Handle berkas saat dilepas
-            dropZone.addEventListener('drop', handleDrop, false);
 
             function preventDefaults(e) {
                 e.preventDefault();
                 e.stopPropagation();
             }
 
-            function handleDrop(e) {
-                const dt = e.dataTransfer;
-                const files = dt.files;
+            // Handle berkas saat dilepas
+            dropZoneMd.addEventListener('drop', handleDropMd, false);
+            dropZoneCss.addEventListener('drop', handleDropCss, false);
+
+            function handleDropMd(e) {
+                const files = e.dataTransfer.files;
                 if (files.length > 0) {
-                    processFile(files[0]);
+                    const file = files[0];
+                    const fileName = file.name;
+                    const fileExtension = fileName.substring(fileName.lastIndexOf('.')).toLowerCase();
+                    if (fileExtension !== '.md' && fileExtension !== '.markdown' && fileExtension !== '.txt') {
+                        showToast("Format berkas harus .md, .markdown, atau .txt.");
+                        return;
+                    }
+                    selectedMdFile = file;
+                    const display = document.getElementById('md-file-name');
+                    display.innerText = file.name;
+                    display.style.display = 'inline-block';
+                    document.getElementById('btn-clear-upload').style.display = 'inline-block';
+                    showToast("Berkas Markdown berhasil didrop.");
+                }
+            }
+
+            function handleDropCss(e) {
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    const file = files[0];
+                    const fileName = file.name;
+                    const fileExtension = fileName.substring(fileName.lastIndexOf('.')).toLowerCase();
+                    if (fileExtension !== '.css') {
+                        showToast("Format berkas harus .css.");
+                        return;
+                    }
+                    selectedCssFile = file;
+                    const display = document.getElementById('css-file-name');
+                    display.innerText = file.name;
+                    display.style.display = 'inline-block';
+                    document.getElementById('btn-clear-upload').style.display = 'inline-block';
+                    showToast("Berkas CSS berhasil didrop.");
                 }
             }
         }
 
-        // D. Fungsi render dari tempel naskah
+        // D. Fungsi-fungsi penempelan markdown dan CSS
+        function handlePasteCssUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const fileExtension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+                if (fileExtension !== '.css') {
+                    showToast("Silakan unggah berkas style dengan format .css.");
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    pastedCssText = e.target.result;
+                    pastedCssName = file.name;
+                    const display = document.getElementById('paste-css-file-name');
+                    display.innerText = file.name;
+                    display.style.display = 'inline-block';
+                    document.getElementById('btn-clear-paste-css').style.display = 'inline-block';
+                    showToast("Berkas CSS kustom berhasil dibaca.");
+                };
+                reader.onerror = function () {
+                    showToast("Gagal membaca berkas CSS.");
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        // Fungsi pembersihan CSS kustom untuk paste
+        function clearPasteCss() {
+            pastedCssText = null;
+            pastedCssName = null;
+            document.getElementById('paste-css-file').value = '';
+            const display = document.getElementById('paste-css-file-name');
+            display.style.display = 'none';
+            display.innerText = '';
+            document.getElementById('btn-clear-paste-css').style.display = 'none';
+            showToast("Gaya CSS kustom dibersihkan.");
+        }
+
         function loadPasteMarkdown() {
             const pasteTextarea = document.getElementById('custom-md-paste');
             const text = pasteTextarea.value.trim();
@@ -812,14 +1038,61 @@
             sessionStorage.setItem('customMarkdown', text);
             sessionStorage.setItem('customMarkdownName', "Naskah Kustom (Tempel)");
 
+            if (pastedCssText) {
+                sessionStorage.setItem('customCss', pastedCssText);
+                sessionStorage.setItem('customCssName', pastedCssName);
+            } else {
+                sessionStorage.removeItem('customCss');
+                sessionStorage.removeItem('customCssName');
+            }
+
             const url = new URL(window.location);
             url.searchParams.delete('url');
             url.searchParams.set('source', 'local');
-            url.searchParams.set('paper', 'ieee');
+            url.searchParams.set('paper', pastedCssText ? 'custom-css' : 'ieee');
             window.history.pushState({}, '', url);
             route();
 
             showToast("Naskah berhasil dirender!");
+        }
+
+        // E. Fungsi-fungsi CSS Uploader di dalam Viewer
+        function triggerViewerCssUpload() {
+            document.getElementById('viewer-css-file').click();
+        }
+
+        function handleViewerCssUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (!file.name.endsWith('.css')) {
+                    showToast("Berkas style harus berformat .css!");
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const cssContent = e.target.result;
+                    sessionStorage.setItem('customCss', cssContent);
+                    sessionStorage.setItem('customCssName', file.name);
+
+                    // Tampilkan tab CSS kustom di navigasi
+                    const cssTab = document.getElementById('tab-custom-css');
+                    if (cssTab) {
+                        cssTab.style.display = 'block';
+                    }
+
+                    // Arahkan ke preview menggunakan gaya kustom custom-css
+                    const url = new URL(window.location);
+                    url.searchParams.set('paper', 'custom-css');
+                    window.history.pushState({}, '', url);
+                    route();
+
+                    showToast(`Gaya CSS "${file.name}" berhasil diterapkan!`);
+                };
+                reader.onerror = function() {
+                    showToast("Gagal membaca berkas CSS.");
+                };
+                reader.readAsText(file);
+            }
         }
 
         // Fungsi untuk memproses URL kustom
